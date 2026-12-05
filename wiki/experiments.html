@@ -47,10 +47,14 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="projects/openvins.html">OpenVINS</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#next-check">Next check</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#reading">Reading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#equation-and-code">Equation and code</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#experiment">Experiment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#open-questions">Open questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/openvins.html#equation-and-code-study">Equation and code study</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="projects/fastlio.html">FAST-LIO2</a><ul>
@@ -112,7 +116,16 @@
 <th class="head"><p>Result</p></th>
 </tr>
 </thead>
+<tbody>
+<tr class="row-even"><td><p>2026-12-05</p></td>
+<td><p>Can I prepare and replay a TUM-VI bag in ROS2 Humble?</p></td>
+<td><p>Not recorded</p></td>
+<td><p>TUM-VI room1; converted ROS1 bag to SQLite3 ROS2 storage</p></td>
+<td><p>Playback confirmed after replacing empty QoS lists with strings in metadata. OpenVINS trajectory evaluation pending.</p></td>
+</tr>
+</tbody>
 </table>
+<p>See <a class="reference internal" href="projects/openvins.html"><span class="std std-doc">OpenVINS</span></a> for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.</p>
 <p>For each experiment, retain the command, metrics, plots, interpretation and limitations.</p>
 </section>
 

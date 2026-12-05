@@ -47,10 +47,14 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">OpenVINS</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-i-learned">What I learned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-check">Next check</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reading">Reading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#equation-and-code">Equation and code</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#experiment">Experiment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#open-questions">Open questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#equation-and-code-study">Equation and code study</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="fastlio.html">FAST-LIO2</a><ul>
@@ -105,26 +109,134 @@
 <h1>OpenVINS<a class="headerlink" href="#openvins" title="Link to this heading"></a></h1>
 <section id="research-question">
 <h2>Research question<a class="headerlink" href="#research-question" title="Link to this heading"></a></h2>
-<p>How do camera measurements correct IMU propagation?</p>
+<p>How do camera measurements correct IMU propagation, and how can I reproduce a reliable visual-inertial odometry baseline before extending it?</p>
+</section>
+<section id="current-progress">
+<h2>Current progress<a class="headerlink" href="#current-progress" title="Link to this heading"></a></h2>
+<p>On 5 December 2026, I completed the data preparation and playback stage for a TUM-VI ROS1 bag in ROS2 Humble. The converted SQLite3 bag initially failed to load because of a QoS metadata format mismatch. After correcting the empty QoS fields, the bag played successfully.</p>
+<p>OpenVINS was compiled earlier. Successful playback is the current milestone; a stable TUM-VI trajectory and quantitative accuracy evaluation remain to be verified.</p>
+</section>
+<section id="from-setup-to-dataset-playback">
+<h2>From setup to dataset playback<a class="headerlink" href="#from-setup-to-dataset-playback" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>What I did</p></th>
+<th class="head"><p>Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Environment</p></td>
+<td><p>Installed ROS2, configured a Tsinghua package mirror and compiled OpenVINS. Kept Conda interactions in mind.</p></td>
+<td><p>OpenVINS build completed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>First dataset</p></td>
+<td><p>Tried the TII-RATM ROS2 ellipse flight and changed the camera and IMU topics.</p></td>
+<td><p>The estimator ran, but its pose drifted.</p></td>
+</tr>
+<tr class="row-even"><td><p>Calibration diagnosis</p></td>
+<td><p>Checked camera intrinsics, distortion, camera-to-IMU extrinsics and time alignment. Found that the initial extrinsics came from the EuRoC example.</p></td>
+<td><p>Matching topic names alone did not establish a correctly calibrated setup.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Recorded calibration</p></td>
+<td><p>Read the bag’s recorded <code class="docutils literal notranslate"><span class="pre">/ov_msckf/loop_extrinsic</span></code> output.</p></td>
+<td><p>Recovered calibration information, but the <code class="docutils literal notranslate"><span class="pre">base_link</span></code> to IMU frame relationship still needed confirmation. The TII drift was not resolved.</p></td>
+</tr>
+<tr class="row-even"><td><p>Dataset change</p></td>
+<td><p>Downloaded a TUM-VI ROS1 bag to use with the existing OpenVINS <code class="docutils literal notranslate"><span class="pre">tum_vi</span></code> configuration.</p></td>
+<td><p>Selected a supported baseline with documented calibration.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conversion</p></td>
+<td><p>Converted the ROS1 bag to ROS2 with <code class="docutils literal notranslate"><span class="pre">rosbags-convert</span></code>.</p></td>
+<td><p>Produced <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> and a <code class="docutils literal notranslate"><span class="pre">.db3</span></code> file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Humble compatibility</p></td>
+<td><p>Replaced empty QoS lists in the generated metadata with empty strings.</p></td>
+<td><p>ROS2 bag playback worked.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reproduce-the-conversion">
+<h2>Reproduce the conversion<a class="headerlink" href="#reproduce-the-conversion" title="Link to this heading"></a></h2>
+<p>These commands use example paths. Replace the source filename with the bag actually downloaded, and choose a destination directory that does not already exist. The conversion tool runs independently of ROS1, as recommended by the <a class="reference external" href="https://docs.openvins.com/dev-ros1-to-ros2.html">OpenVINS conversion guide</a>.</p>
+<p>Use a dedicated Python environment for conversion so its dependencies stay separate from the ROS2 environment. If Conda is active, leave it before creating this environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/venvs/bag-convert
+<span class="nb">source</span><span class="w"> </span>~/venvs/bag-convert/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>rosbags
+
+rosbags-convert<span class="w"> </span>--src<span class="w"> </span>/path/to/dataset-room1_512_16.bag<span class="w"> </span><span class="se">\</span>
+<span class="w">                </span>--dst<span class="w"> </span>/path/to/tumvi_room1_ros2
+
+deactivate
+</pre></div>
+</div>
+<p>The output uses SQLite3 storage:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tumvi_room1_ros2/
+  metadata.yaml
+  tumvi_room1_ros2.db3
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.db3</span></code> extension is a ROS2 storage format, not a conversion failure. Use the bag directory for inspection and playback in a terminal with ROS2 Humble sourced:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>/path/to/tumvi_room1_ros2
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>/path/to/tumvi_room1_ros2
+</pre></div>
+</div>
+</section>
+<section id="fix-the-humble-metadata-parsing-error">
+<h2>Fix the Humble metadata parsing error<a class="headerlink" href="#fix-the-humble-metadata-parsing-error" title="Link to this heading"></a></h2>
+<p>The converted bag initially reported:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Exception on parsing info file: yaml-cpp: bad conversion
+</pre></div>
+</div>
+<p>The generated metadata had <code class="docutils literal notranslate"><span class="pre">version:</span> <span class="pre">9</span></code> and empty QoS profiles stored as YAML lists:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">offered_qos_profiles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+</pre></div>
+</div>
+<p>Humble expects the older string representation for this field. In this bag, changing every empty list to an empty string was sufficient to get playback working. This is a known class of <a class="reference external" href="https://github.com/ros2/rosbag2/issues/2013">rosbag2 metadata compatibility issue</a>.</p>
+<p>Run inside the converted bag directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-n<span class="w"> </span>metadata.yaml<span class="w"> </span>metadata.yaml.backup
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s/offered_qos_profiles: \[\]/offered_qos_profiles: ''/g"</span><span class="w"> </span>metadata.yaml
+ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>.
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The resulting field is:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">offered_qos_profiles</span><span class="p">:</span><span class="w"> </span><span class="s">''</span>
+</pre></div>
+</div>
+<p>This workaround changes metadata only. It does not modify the sensor messages or their timestamps. It addresses empty QoS lists in this conversion; nonempty QoS lists need a proper format conversion rather than this substitution. I left <code class="docutils literal notranslate"><span class="pre">version:</span> <span class="pre">9</span></code> unchanged.</p>
+</section>
+<section id="what-i-learned">
+<h2>What I learned<a class="headerlink" href="#what-i-learned" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Data compatibility has several layers: storage format, metadata schema, message types, topics, calibration and timestamps.</p></li>
+<li><p>A ROS2 bag can be readable while its calibration is unsuitable for an estimator. EuRoC extrinsics must not be reused for a different camera and IMU rig.</p></li>
+<li><p>Reading recorded estimator outputs can help recover calibration, but frame definitions and quaternion conventions still need checking.</p></li>
+<li><p>A supported dataset gives me a clearer baseline before testing a less documented sensor setup.</p></li>
+<li><p>Bag playback confirms data access. Feature tracking, initialization, trajectory stability and trajectory error need separate checks.</p></li>
+</ul>
+</section>
+<section id="next-check">
+<h2>Next check<a class="headerlink" href="#next-check" title="Link to this heading"></a></h2>
+<p>Use the official <a class="reference external" href="https://github.com/rpng/open_vins/tree/master/config/tum_vi">OpenVINS TUM-VI configuration</a>, with calibration matching the downloaded image resolution. Check <code class="docutils literal notranslate"><span class="pre">/imu0</span></code>, <code class="docutils literal notranslate"><span class="pre">/cam0/image_raw</span></code> and <code class="docutils literal notranslate"><span class="pre">/cam1/image_raw</span></code> against the bag before launching the estimator. Do not retain the TII-specific parameter edits.</p>
+<p>The metadata screenshots list approximately 141.05 seconds, 28,122 IMU messages and only 281 images per camera. Those counts imply about 199 Hz IMU and 2 Hz images over the bag duration. Confirm the downloaded sequence and image timestamp intervals before treating this as the usual TUM-VI baseline; the standard dataset is documented with 20 Hz images. The reason for this lower image count has not yet been established.</p>
+<p>TUM-VI can start with motion, so initialization also deserves attention. The <a class="reference external" href="https://docs.openvins.com/gs-datasets.html">OpenVINS dataset notes</a> discuss static initialization thresholds and the <code class="docutils literal notranslate"><span class="pre">init_dyn_use</span></code> option.</p>
+<p>After the first successful estimator run, save the exact bag filename, OpenVINS commit, configuration, launch command and trajectory. Then evaluate against the matching ground truth. These details and metrics are not yet recorded for this run.</p>
 </section>
 <section id="reading">
 <h2>Reading<a class="headerlink" href="#reading" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference external" href="https://docs.openvins.com/">Official documentation</a></p></li>
-<li><p><a class="reference external" href="https://github.com/rpng/open_vins">Source repository</a></p></li>
+<li><p><a class="reference external" href="https://docs.openvins.com/">OpenVINS documentation</a></p></li>
+<li><p><a class="reference external" href="https://github.com/rpng/open_vins">OpenVINS source repository</a></p></li>
+<li><p><a class="reference external" href="https://docs.openvins.com/dev-ros1-to-ros2.html">ROS1 to ROS2 conversion guide</a></p></li>
+<li><p><a class="reference external" href="https://ternaris.gitlab.io/rosbags/topics/convert.html">Rosbags conversion documentation</a></p></li>
+<li><p><a class="reference external" href="https://docs.openvins.com/gs-datasets.html">Supported datasets and TUM-VI initialization notes</a></p></li>
 </ul>
 </section>
-<section id="equation-and-code">
-<h2>Equation and code<a class="headerlink" href="#equation-and-code" title="Link to this heading"></a></h2>
-<p>Record the state definition, coordinate conventions, measurement residual and source commit.</p>
-</section>
-<section id="experiment">
-<h2>Experiment<a class="headerlink" href="#experiment" title="Link to this heading"></a></h2>
-<p>Record the dataset sequence, configuration, command and observed result.</p>
-</section>
-<section id="open-questions">
-<h2>Open questions<a class="headerlink" href="#open-questions" title="Link to this heading"></a></h2>
-<p>Record unresolved questions and the next check.</p>
+<section id="equation-and-code-study">
+<h2>Equation and code study<a class="headerlink" href="#equation-and-code-study" title="Link to this heading"></a></h2>
+<p>Next, trace the state definition, IMU propagation, feature tracking, measurement residual and MSCKF update in the source. Keep coordinate conventions and the source commit with each code note.</p>
 </section>
 </section>
 
