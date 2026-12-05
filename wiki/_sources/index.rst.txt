@@ -8,7 +8,6 @@ Learning notes, implementation details and reproducible experiments.
    :caption: Projects
 
    projects/openvins
-   projects/fastlio
    projects/fastlivo2
 
 .. toctree::
