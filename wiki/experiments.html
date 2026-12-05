@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0d7aab8d" />
 
-  
+
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
@@ -21,17 +21,17 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="New Project" href="project-template.html" />
-    <link rel="prev" title="FAST-LIO2" href="projects/fastlio.html" /> 
+    <link rel="prev" title="FAST-LIVO2" href="projects/fastlivo2.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-          
-          
+
+
           <a href="index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -63,6 +63,23 @@
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlio.html#equation-and-code">Equation and code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlio.html#experiment">Experiment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlio.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="projects/fastlivo2.html">FAST-LIVO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#goal-and-current-result">Goal and current result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#environment-and-source">Environment and source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#workspace-and-dependencies">Workspace and dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#build-fixes">Build fixes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="projects/fastlivo2.html#declare-the-vikit-build-type">Declare the Vikit build type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="projects/fastlivo2.html#supply-the-sophus-include-path-through-its-target">Supply the Sophus include path through its target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="projects/fastlivo2.html#build-packages-in-order">Build packages in order</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#prepare-the-dataset">Prepare the dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#diagnose-the-missing-reconstruction">Diagnose the missing reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#references">References</a></li>
 </ul>
 </li>
 </ul>
@@ -104,7 +121,7 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <section id="experiment-log">
 <h1>Experiment Log<a class="headerlink" href="#experiment-log" title="Link to this heading"></a></h1>
 <table class="docutils align-default">
@@ -123,9 +140,16 @@
 <td><p>TUM-VI room1; converted ROS1 bag to SQLite3 ROS2 storage</p></td>
 <td><p>Playback confirmed after replacing empty QoS lists with strings in metadata. OpenVINS trajectory evaluation pending.</p></td>
 </tr>
+<tr class="row-odd"><td><p>2026-12-05</p></td>
+<td><p>Can I reproduce camera-LiDAR-IMU estimation with FAST-LIVO2 on ROS2 Humble?</p></td>
+<td><p>Community port, <code class="docutils literal notranslate"><span class="pre">humble</span></code> branch; commit not recorded</p></td>
+<td><p>Bright Screen Wall; converted ROS2 bag and supplied Avia launch</p></td>
+<td><p>Build passed after Vikit build-type and Sophus target fixes. Runtime worked after explicitly remapping the compressed-image input. Accuracy and clean launch restart remain to be checked.</p></td>
+</tr>
 </tbody>
 </table>
 <p>See <a class="reference internal" href="projects/openvins.html"><span class="std std-doc">OpenVINS</span></a> for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.</p>
+<p>See <a class="reference internal" href="projects/fastlivo2.html"><span class="std std-doc">FAST-LIVO2</span></a> for the build fixes, Livox message compatibility changes and camera-topic diagnosis.</p>
 <p>For each experiment, retain the command, metrics, plots, interpretation and limitations.</p>
 </section>
 
@@ -133,7 +157,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="projects/fastlio.html" class="btn btn-neutral float-left" title="FAST-LIO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="projects/fastlivo2.html" class="btn btn-neutral float-left" title="FAST-LIVO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="project-template.html" class="btn btn-neutral float-right" title="New Project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -146,7 +170,7 @@
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -157,7 +181,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

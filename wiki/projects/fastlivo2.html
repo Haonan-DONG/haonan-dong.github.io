@@ -1,0 +1,425 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST-LIVO2 &mdash; Haonan Dong | Multisensor Fusion  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
+
+
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Experiment Log" href="../experiments.html" />
+    <link rel="prev" title="FAST-LIO2" href="fastlio.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0e7490" >
+
+
+
+          <a href="../index.html" class="icon icon-home">
+            Haonan Dong | Multisensor Fusion
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="openvins.html">OpenVINS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#next-check">Next check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#reading">Reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fastlio.html">FAST-LIO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fastlio.html#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlio.html#reading">Reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlio.html#equation-and-code">Equation and code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlio.html#experiment">Experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlio.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FAST-LIVO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#goal-and-current-result">Goal and current result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#environment-and-source">Environment and source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workspace-and-dependencies">Workspace and dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-fixes">Build fixes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#declare-the-vikit-build-type">Declare the Vikit build type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#supply-the-sophus-include-path-through-its-target">Supply the Sophus include path through its target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-packages-in-order">Build packages in order</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-the-dataset">Prepare the dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#diagnose-the-missing-reconstruction">Diagnose the missing reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#equations-and-implementation">Equations and implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#reproduction-instructions">Reproduction instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#limitations-and-next-experiment">Limitations and next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0e7490" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Haonan Dong | Multisensor Fusion</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">FAST-LIVO2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/projects/fastlivo2.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="fast-livo2">
+<h1>FAST-LIVO2<a class="headerlink" href="#fast-livo2" title="Link to this heading"></a></h1>
+<section id="goal-and-current-result">
+<h2>Goal and current result<a class="headerlink" href="#goal-and-current-result" title="Link to this heading"></a></h2>
+<p>My next goal after OpenVINS is to understand tightly coupled camera, LiDAR and IMU estimation through FAST-LIVO2. I am starting from an existing ROS2 port, reproducing a dataset run before making an algorithmic extension.</p>
+<p>On 5 December 2026, I built the ROS2 Humble port and ran <code class="docutils literal notranslate"><span class="pre">Bright_Screen_wall.bag</span></code> after converting it to ROS2. Initially, the launch reported no errors but no reconstruction appeared. Correcting the compressed-image input remapping made the run work. This is a qualitative integration milestone; trajectory accuracy, calibration accuracy and runtime have not yet been evaluated.</p>
+</section>
+<section id="environment-and-source">
+<h2>Environment and source<a class="headerlink" href="#environment-and-source" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Setup</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Operating system</p></td>
+<td><p>Ubuntu 22.04.5, x86_64</p></td>
+</tr>
+<tr class="row-odd"><td><p>ROS</p></td>
+<td><p>ROS2 Humble</p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code>; keep Conda inactive for ROS builds</p></td>
+</tr>
+<tr class="row-odd"><td><p>Workspace</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/fastlivo2_ws</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Estimator</p></td>
+<td><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/FAST-LIVO2/tree/humble">Community ROS2 port</a>, branch <code class="docutils literal notranslate"><span class="pre">humble</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Camera utilities</p></td>
+<td><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/rpg_vikit">ROS2 Vikit fork</a></p></td>
+</tr>
+<tr class="row-even"><td><p>LiDAR dependencies</p></td>
+<td><p><a class="reference external" href="https://github.com/Livox-SDK/Livox-SDK2">Livox-SDK2</a> and <a class="reference external" href="https://github.com/Livox-SDK/livox_ros_driver2">Livox ROS Driver 2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Upstream algorithm</p></td>
+<td><p><a class="reference external" href="https://github.com/hku-mars/FAST-LIVO2">HKU MARS FAST-LIVO2</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The upstream commits were not recorded during setup. Record <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code> in each repository before comparing experiments. This work reproduces a community port; it is not a new ROS2 port developed from scratch.</p>
+</section>
+<section id="workspace-and-dependencies">
+<h2>Workspace and dependencies<a class="headerlink" href="#workspace-and-dependencies" title="Link to this heading"></a></h2>
+<p>Keep the estimator and ROS packages under <code class="docutils literal notranslate"><span class="pre">src</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fastlivo2_ws/
+  src/
+    FAST-LIVO2/
+    rpg_vikit/
+    livox_ros_driver2/
+  build/
+  install/
+  log/
+</pre></div>
+</div>
+<p>I installed these standard dependencies. An existing working <code class="docutils literal notranslate"><span class="pre">rosdep</span></code> installation can be retained; replacing <code class="docutils literal notranslate"><span class="pre">python3-rosdep2</span></code> was not necessary for this setup.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>build-essential<span class="w"> </span>cmake<span class="w"> </span>git<span class="w"> </span>python3-colcon-common-extensions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libeigen3-dev<span class="w"> </span>libopencv-dev<span class="w"> </span>libpcl-dev<span class="w"> </span>libboost-thread-dev<span class="w"> </span>libfmt-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros-humble-sophus<span class="w"> </span>ros-humble-pcl-ros<span class="w"> </span>ros-humble-pcl-conversions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros-humble-cv-bridge<span class="w"> </span>ros-humble-image-transport<span class="w"> </span>ros-humble-tf2-ros<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros-humble-compressed-image-transport<span class="w"> </span>ros-humble-demo-nodes-cpp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ros-humble-rviz2
+</pre></div>
+</div>
+<p>Build Livox-SDK2 outside the ROS workspace, following its <a class="reference external" href="https://github.com/Livox-SDK/Livox-SDK2#2-installation">installation instructions</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/libraries
+<span class="nb">cd</span><span class="w"> </span>~/libraries
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Livox-SDK/Livox-SDK2.git
+<span class="nb">cd</span><span class="w"> </span>Livox-SDK2
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j2
+sudo<span class="w"> </span>cmake<span class="w"> </span>--install<span class="w"> </span>build
+sudo<span class="w"> </span>ldconfig
+</pre></div>
+</div>
+</section>
+<section id="build-fixes">
+<h2>Build fixes<a class="headerlink" href="#build-fixes" title="Link to this heading"></a></h2>
+<section id="declare-the-vikit-build-type">
+<h3>Declare the Vikit build type<a class="headerlink" href="#declare-the-vikit-build-type" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">list</span></code> initially identified <code class="docutils literal notranslate"><span class="pre">vikit_common</span></code> as <code class="docutils literal notranslate"><span class="pre">ros.catkin</span></code>, even though this fork’s CMake file sets <code class="docutils literal notranslate"><span class="pre">USE_ROS</span> <span class="pre">False</span></code>. Adding this entry inside <code class="docutils literal notranslate"><span class="pre">&lt;export&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">src/rpg_vikit/vikit_common/package.xml</span></code> changed detection to <code class="docutils literal notranslate"><span class="pre">ros.cmake</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;build_type&gt;</span>cmake<span class="nt">&lt;/build_type&gt;</span>
+</pre></div>
+</div>
+<p>Add the entry only once. The existing <code class="docutils literal notranslate"><span class="pre">vikit_ros</span></code> and <code class="docutils literal notranslate"><span class="pre">fast_livo</span></code> packages use <code class="docutils literal notranslate"><span class="pre">ament_cmake</span></code>.</p>
+</section>
+<section id="supply-the-sophus-include-path-through-its-target">
+<h3>Supply the Sophus include path through its target<a class="headerlink" href="#supply-the-sophus-include-path-through-its-target" title="Link to this heading"></a></h3>
+<p>The compiler could not find <code class="docutils literal notranslate"><span class="pre">sophus/se3.hpp</span></code> even after Sophus was installed. The header existed at <code class="docutils literal notranslate"><span class="pre">/opt/ros/humble/include/sophus/se3.hpp</span></code>, and CMake found the package at <code class="docutils literal notranslate"><span class="pre">/opt/ros/humble/share/sophus/cmake</span></code>.</p>
+<p>These checks distinguished an include-path problem from a missing installation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dpkg<span class="w"> </span>-L<span class="w"> </span>ros-humble-sophus<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'se3\.(hpp|h)$'</span>
+grep<span class="w"> </span>-i<span class="w"> </span>sophus<span class="w"> </span>~/fastlivo2_ws/build/vikit_common/CMakeCache.txt
+</pre></div>
+</div>
+<p>The fix was to link the imported target <code class="docutils literal notranslate"><span class="pre">Sophus::Sophus</span></code>, which carries its include requirements. I applied it in three places:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Build file under <code class="docutils literal notranslate"><span class="pre">src</span></code></p></th>
+<th class="head"><p>Change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpg_vikit/vikit_common/CMakeLists.txt</span></code></p></td>
+<td><p>Replace <code class="docutils literal notranslate"><span class="pre">${Sophus_LIBRARIES}</span></code> with <code class="docutils literal notranslate"><span class="pre">Sophus::Sophus</span></code> in the library’s <code class="docutils literal notranslate"><span class="pre">TARGET_LINK_LIBRARIES</span></code> call.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpg_vikit/vikit_ros/CMakeLists.txt</span></code></p></td>
+<td><p>Add <code class="docutils literal notranslate"><span class="pre">Sophus::Sophus</span></code> to the library’s existing <code class="docutils literal notranslate"><span class="pre">target_link_libraries</span></code> call.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FAST-LIVO2/CMakeLists.txt</span></code></p></td>
+<td><p>Add <code class="docutils literal notranslate"><span class="pre">Sophus::Sophus</span></code> to <code class="docutils literal notranslate"><span class="pre">COMMON_DEPENDENCIES</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The final FAST-LIVO2 definition was:</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">set</span><span class="p">(</span><span class="s">COMMON_DEPENDENCIES</span><span class="w"> </span><span class="s">OpenMP::OpenMP_CXX</span><span class="w"> </span><span class="s">fmt::fmt</span><span class="w"> </span><span class="s">Sophus::Sophus</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="build-packages-in-order">
+<h3>Build packages in order<a class="headerlink" href="#build-packages-in-order" title="Link to this heading"></a></h3>
+<p>Prepare the driver’s ROS2 manifest and launch directory, then build only that package. This avoids the driver’s helper script clearing the workspace build and installation directories.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws/src/livox_ros_driver2
+cp<span class="w"> </span>package_ROS2.xml<span class="w"> </span>package.xml
+cp<span class="w"> </span>-r<span class="w"> </span>launch_ROS2<span class="w"> </span>launch
+<span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws
+
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>livox_ros_driver2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cmake-args<span class="w"> </span>-DROS_EDITION<span class="o">=</span>ROS2<span class="w"> </span>-DDISTRO_ROS<span class="o">=</span>humble
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-up-to<span class="w"> </span>vikit_ros<span class="w"> </span>--cmake-force-configure
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packages-select<span class="w"> </span>fast_livo<span class="w"> </span>--cmake-force-configure
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+ros2<span class="w"> </span>interface<span class="w"> </span>show<span class="w"> </span>livox_ros_driver2/msg/CustomMsg
+ros2<span class="w"> </span>pkg<span class="w"> </span>executables<span class="w"> </span>fast_livo
+</pre></div>
+</div>
+<p>The executable check returned <code class="docutils literal notranslate"><span class="pre">fast_livo</span> <span class="pre">fastlivo_mapping</span></code>.</p>
+</section>
+</section>
+<section id="prepare-the-dataset">
+<h2>Prepare the dataset<a class="headerlink" href="#prepare-the-dataset" title="Link to this heading"></a></h2>
+<p>I converted <code class="docutils literal notranslate"><span class="pre">Bright_Screen_wall.bag</span></code> with <code class="docutils literal notranslate"><span class="pre">rosbags-convert</span></code> in the separate Python conversion environment used for <a class="reference internal" href="openvins.html"><span class="std std-doc">OpenVINS</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/venvs/bag-convert/bin/activate
+rosbags-convert<span class="w"> </span>--src<span class="w"> </span>Bright_Screen_wall.bag<span class="w"> </span>--dst<span class="w"> </span>Bright_Screen_wall_ros2
+deactivate
+</pre></div>
+</div>
+<p>Use the actual case-sensitive path on disk. The source and destination names above are examples from the session; the bag-info screenshot shows a database named <code class="docutils literal notranslate"><span class="pre">Bright_Screen_Wall_ros2.db3</span></code>.</p>
+<p>The converted bag contained approximately 66.68 seconds and 14,850 messages:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic</p></th>
+<th class="head"><p>ROS2 type after compatibility fix</p></th>
+<th class="head"><p>Count</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/livox/imu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/Imu</span></code></p></td>
+<td><p>13,515</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/livox/lidar</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">livox_ros_driver2/msg/CustomMsg</span></code></p></td>
+<td><p>667</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/left_camera/image/compressed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/CompressedImage</span></code></p></td>
+<td><p>668</p></td>
+</tr>
+</tbody>
+</table>
+<p>Two compatibility edits were required with playback stopped:</p>
+<ol class="arabic simple">
+<li><p>Replace empty <code class="docutils literal notranslate"><span class="pre">offered_qos_profiles:</span> <span class="pre">[]</span></code> fields in <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> with <code class="docutils literal notranslate"><span class="pre">offered_qos_profiles:</span> <span class="pre">''</span></code>, as in the earlier Humble fix.</p></li>
+<li><p>Rename <code class="docutils literal notranslate"><span class="pre">livox_ros_driver/msg/CustomMsg</span></code> to <code class="docutils literal notranslate"><span class="pre">livox_ros_driver2/msg/CustomMsg</span></code> in both the metadata and the SQLite <code class="docutils literal notranslate"><span class="pre">topics</span></code> table.</p></li>
+</ol>
+<p>Keep the original ROS1 bag and back up the converted metadata before editing. The Livox rename follows the port’s compatibility approach for these matching message fields; renaming an arbitrary message type does not convert an incompatible payload.</p>
+<p>Inside the converted bag directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-n<span class="w"> </span>metadata.yaml<span class="w"> </span>metadata.yaml.backup
+sed<span class="w"> </span>-i<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="s2">"s/offered_qos_profiles: \[\]/offered_qos_profiles: ''/g"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="s1">'s@livox_ros_driver/msg/CustomMsg@livox_ros_driver2/msg/CustomMsg@g'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>metadata.yaml
+
+python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import sqlite3</span>
+<span class="s">from pathlib import Path</span>
+
+<span class="s">for db in Path('.').glob('*.db3'):</span>
+<span class="s">    with sqlite3.connect(db) as con:</span>
+<span class="s">        con.execute(</span>
+<span class="s">            'UPDATE topics SET type = ? WHERE type = ?',</span>
+<span class="s">            ('livox_ros_driver2/msg/CustomMsg',</span>
+<span class="s">             'livox_ros_driver/msg/CustomMsg'),</span>
+<span class="s">        )</span>
+<span class="s">PY</span>
+
+ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </span>.
+</pre></div>
+</div>
+<p>Bag inspection succeeded after the edits.</p>
+</section>
+<section id="diagnose-the-missing-reconstruction">
+<h2>Diagnose the missing reconstruction<a class="headerlink" href="#diagnose-the-missing-reconstruction" title="Link to this heading"></a></h2>
+<p>The launch started without errors, but playback initially produced no visible reconstruction. <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">info</span> <span class="pre">/laserMapping</span></code> showed that the estimator subscribed to the correct IMU and LiDAR topics and expected raw images on <code class="docutils literal notranslate"><span class="pre">/left_camera/image</span></code>.</p>
+<p>The topic list also showed <code class="docutils literal notranslate"><span class="pre">/in/compressed</span></code>. The image decompressor had not been remapped to the bag’s <code class="docutils literal notranslate"><span class="pre">/left_camera/image/compressed</span></code> topic. A topic can appear in the ROS graph because a node subscribes to it; its presence alone does not prove that messages are flowing.</p>
+<p>While leaving the estimator running, this explicitly remapped republisher made the run work:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>image_transport<span class="w"> </span>republish<span class="w"> </span>compressed<span class="w"> </span>raw<span class="w"> </span>--ros-args<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-r<span class="w"> </span>__node:<span class="o">=</span>camera_decompress<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-r<span class="w"> </span><span class="k">in</span>/compressed:<span class="o">=</span>/left_camera/image/compressed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-r<span class="w"> </span>out:<span class="o">=</span>/left_camera/image
+</pre></div>
+</div>
+<p>This establishes the topic remapping as the immediate integration blocker. It does not by itself validate the dataset calibration or the estimated trajectory.</p>
+</section>
+<section id="keep-the-camera-remapping-in-the-launch-file">
+<h2>Keep the camera remapping in the launch file<a class="headerlink" href="#keep-the-camera-remapping-in-the-launch-file" title="Link to this heading"></a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">src/FAST-LIVO2/launch/mapping_aviz.launch.py</span></code>, change the decompressor’s remappings from:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="s2">"in"</span><span class="p">,</span> <span class="s2">"/left_camera/image"</span><span class="p">),</span>
+<span class="p">(</span><span class="s2">"out"</span><span class="p">,</span> <span class="s2">"/left_camera/image"</span><span class="p">),</span>
+</pre></div>
+</div>
+<p>to:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="s2">"in/compressed"</span><span class="p">,</span> <span class="s2">"/left_camera/image/compressed"</span><span class="p">),</span>
+<span class="p">(</span><span class="s2">"out"</span><span class="p">,</span> <span class="s2">"/left_camera/image"</span><span class="p">),</span>
+</pre></div>
+</div>
+<p>Then rebuild <code class="docutils literal notranslate"><span class="pre">fast_livo</span></code>, stop the temporary republisher and restart the launch before replaying the bag. The temporary republisher was confirmed working; a clean restart using only the edited launch file is the next confirmation step.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>fast_livo
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>fast_livo<span class="w"> </span>mapping_aviz.launch.py<span class="w"> </span>use_rviz:<span class="o">=</span>True
+</pre></div>
+</div>
+<p>In a second sourced terminal, replace the example path with the converted bag directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/fastlivo2_ws/install/setup.bash
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>/absolute/path/to/Bright_Screen_wall_ros2<span class="w"> </span>--rate<span class="w"> </span><span class="m">0</span>.5
+</pre></div>
+</div>
+</section>
+<section id="next-experiment">
+<h2>Next experiment<a class="headerlink" href="#next-experiment" title="Link to this heading"></a></h2>
+<p>First confirm the permanent launch fix from a clean restart. Then verify that the supplied <code class="docutils literal notranslate"><span class="pre">avia.yaml</span></code> and camera calibration match this sequence. Save a trajectory and compare LiDAR-inertial estimation against camera-LiDAR-inertial estimation on the same bag. Record source commits, configuration, image rate, tracking behavior and processing time before choosing a small extension.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2408.14035">FAST-LIVO2 paper</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/FAST-LIVO2/tree/humble">ROS2 port setup and dataset compatibility notes</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/FAST-LIVO2/blob/humble/launch/mapping_aviz.launch.py">Port launch file</a></p></li>
+<li><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/rpg_vikit/blob/main/vikit_common/CMakeLists.txt">Vikit build configuration</a></p></li>
+<li><p><a class="reference external" href="https://docs.openvins.com/dev-ros1-to-ros2.html">OpenVINS ROS1 to ROS2 conversion guide</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fastlio.html" class="btn btn-neutral float-left" title="FAST-LIO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../experiments.html" class="btn btn-neutral float-right" title="Experiment Log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

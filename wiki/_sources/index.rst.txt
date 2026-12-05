@@ -9,6 +9,7 @@ Learning notes, implementation details and reproducible experiments.
 
    projects/openvins
    projects/fastlio
+   projects/fastlivo2
 
 .. toctree::
    :maxdepth: 1
