@@ -1,0 +1,269 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Research Log — 2026-12-06 &mdash; Haonan Dong | Multisensor Fusion  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="New Project" href="../project-template.html" />
+    <link rel="prev" title="Experiment Log" href="../experiments.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0e7490" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Haonan Dong | Multisensor Fusion
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../projects/openvins.html">OpenVINS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#next-check">Next check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#reading">Reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/openvins.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/fastlivo2.html">FAST-LIVO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#goal-and-current-result">Goal and current result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#environment-and-source">Environment and source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#workspace-and-dependencies">Workspace and dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#build-fixes">Build fixes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/fastlivo2.html#declare-the-vikit-build-type">Declare the Vikit build type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/fastlivo2.html#supply-the-sophus-include-path-through-its-target">Supply the Sophus include path through its target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/fastlivo2.html#build-packages-in-order">Build packages in order</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#prepare-the-dataset">Prepare the dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#diagnose-the-missing-reconstruction">Diagnose the missing reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/fastlivo2.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/isaac-sim.html">Isaac Sim / Nova Carter Research Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#three-research-lines">Three research lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#intended-platform-and-data-flow">Intended platform and data flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-1-simulation-infrastructure">Phase 1 — Simulation infrastructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-2-algorithm-benchmarking">Phase 2 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-3-ai-scene-editing-agent">Phase 3 — AI Scene Editing Agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-4-virtual-calibration-factory">Phase 4 — Virtual Calibration Factory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#planning-and-environment-checks-2026-12-06">Planning and environment checks — 2026-12-06</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Daily Research Log — 2026-12-06</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#research-decisions">Research decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#planned-implementation">Planned implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#engineering-lessons">Engineering lessons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-milestone">Next milestone</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#equations-and-implementation">Equations and implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#reproduction-instructions">Reproduction instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#limitations-and-next-experiment">Limitations and next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0e7490" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Haonan Dong | Multisensor Fusion</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Daily Research Log — 2026-12-06</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/logs/2026-12-06.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="daily-research-log-2026-12-06">
+<h1>Daily Research Log — 2026-12-06<a class="headerlink" href="#daily-research-log-2026-12-06" title="Link to this heading"></a></h1>
+<section id="summary-and-evidence-boundary">
+<h2>Summary and evidence boundary<a class="headerlink" href="#summary-and-evidence-boundary" title="Link to this heading"></a></h2>
+<p>Defined the Isaac Sim/Nova Carter research direction and reviewed the initial server environment. This record summarizes the paper_reading conversation; the server checks were reported there and were not rerun during this documentation update.</p>
+<p><strong>Status: research planning and initial environment checks completed; installation, implementation and experimental validation pending.</strong></p>
+</section>
+<section id="completed-environment-checks-reported-in-the-discussion">
+<h2>Completed environment checks reported in the discussion<a class="headerlink" href="#completed-environment-checks-reported-in-the-discussion" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Reported observation</p></th>
+<th class="head"><p>What it establishes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Server</p></td>
+<td><p>node-177, Ubuntu 22.04.4 LTS</p></td>
+<td><p>Initial host/OS identification</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU and memory</p></td>
+<td><p>Intel Core i9-13900K, 32 logical processors, about 125 GiB RAM</p></td>
+<td><p>Reported hardware inventory</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU and driver</p></td>
+<td><p>RTX 4090, 24 GB VRAM, NVIDIA driver 570.144</p></td>
+<td><p>Reported GPU/driver inventory</p></td>
+</tr>
+<tr class="row-odd"><td><p>Disk</p></td>
+<td><p>More than 100 GB available was confirmed</p></td>
+<td><p>Initial space check, to recheck before download</p></td>
+</tr>
+<tr class="row-even"><td><p>Vulkan prerequisites</p></td>
+<td><p>NVIDIA ICD configuration and Vulkan/NVIDIA libraries present</p></td>
+<td><p>Prerequisite files found</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vulkan query</p></td>
+<td><p>Headless initialization and RTX 4090 enumeration succeeded; Vulkan API 1.4.303 reported</p></td>
+<td><p>Device enumeration only; full RTX rendering remains untested</p></td>
+</tr>
+<tr class="row-even"><td><p>Package URL</p></td>
+<td><p>User reported HTTP 200 for the proposed Isaac Sim 4.5.0 standalone package URL</p></td>
+<td><p>URL accessibility at the time of the discussion</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Vulkan test tool was downloaded/extracted in the user directory according to the discussion. No system-level software installation, driver update or permission change was reported. Isaac Sim 4.5.0 was selected for an initial trial; compatibility with the current driver has not been demonstrated by running Isaac Sim.</p>
+<p>A download command was proposed after the HTTP 200 check. <strong>Completion of the package download, extraction and installation was not confirmed.</strong></p>
+</section>
+<section id="research-decisions">
+<h2>Research decisions<a class="headerlink" href="#research-decisions" title="Link to this heading"></a></h2>
+<p>Selected Isaac Sim with Nova Carter as the initial platform for a unified research workflow:</p>
+<ol class="arabic simple">
+<li><p>Learning-based 3D reconstruction and trajectory estimation, including VGGT/CUT3R and multi-modal Gaussian Splatting.</p></li>
+<li><p>Camera-LiDAR-IMU calibration and state estimation, with OpenVINS/FAST-LIO2 baselines and observability studies.</p></li>
+<li><p>Robotics simulation, programmable scene editing, synthetic data generation and AI-assisted experimental design.</p></li>
+</ol>
+<p>The intended data suite is RGB/stereo, Hesai XT32 LiDAR, IMU, ROS 2 communication, ground-truth poses and scene geometry. Exact asset/sensor availability and support in Isaac Sim 4.5.0 remain to be verified.</p>
+<p>See the <a class="reference internal" href="../projects/isaac-sim.html"><span class="std std-doc">full research roadmap</span></a> for phase details.</p>
+</section>
+<section id="planned-implementation">
+<h2>Planned implementation<a class="headerlink" href="#planned-implementation" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>[ ] Complete and verify the download and user-level Isaac Sim installation.</p></li>
+<li><p>[ ] Run headless and test RTX rendering with the existing driver.</p></li>
+<li><p>[ ] Establish WebRTC streaming.</p></li>
+<li><p>[ ] Load Nova Carter, verify sensors and configure the ROS 2 Bridge.</p></li>
+<li><p>[ ] Record/replay RGB, LiDAR, IMU and ground truth in rosbag2.</p></li>
+<li><p>[ ] Run VGGT and evaluate its trajectory against matching ground truth.</p></li>
+<li><p>[ ] Add common evaluation for OpenVINS, FAST-LIO2 and other methods.</p></li>
+<li><p>[ ] Develop an OpenUSD/Python scene-editing prototype, then structured LLM tools.</p></li>
+<li><p>[ ] Investigate a Virtual Calibration Factory and validate results with real data.</p></li>
+</ul>
+<p>No simulator dataset, algorithm benchmark, trajectory metric, scene-editing agent or calibration experiment was completed in this session.</p>
+</section>
+<section id="engineering-lessons">
+<h2>Engineering lessons<a class="headerlink" href="#engineering-lessons" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>GPU enumeration and package URL accessibility do not establish simulator compatibility.</p></li>
+<li><p>Separate sensor-topic connectivity, calibration, timing and coordinate-frame correctness.</p></li>
+<li><p>Preserve reproducible scene/configuration versions and exact algorithm commits.</p></li>
+<li><p>Treat automated failure explanations as hypotheses requiring experiments.</p></li>
+<li><p>Reuse open-source implementations and avoid unnecessary shared-server changes.</p></li>
+</ul>
+</section>
+<section id="immediate-priorities">
+<h2>Immediate priorities<a class="headerlink" href="#immediate-priorities" title="Link to this heading"></a></h2>
+<p>Continue improving presentation slides and prepare for two meetings next week, including English presentation practice. Resume the first simulation milestone after meeting preparation.</p>
+</section>
+<section id="next-milestone">
+<h2>Next milestone<a class="headerlink" href="#next-milestone" title="Link to this heading"></a></h2>
+<p><strong>Isaac Sim → Nova Carter → ROS 2 → sensor dataset → VGGT → ground-truth trajectory evaluation.</strong></p>
+<p>The next confirmed completion should be an actual headless simulator run; all downstream steps remain planned.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../experiments.html" class="btn btn-neutral float-left" title="Experiment Log" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../project-template.html" class="btn btn-neutral float-right" title="New Project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
