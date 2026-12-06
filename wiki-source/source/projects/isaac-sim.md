@@ -2,9 +2,9 @@
 
 ## Goal and current status
 
-Build a reproducible simulation and benchmarking platform connecting 3D vision, multi-sensor fusion and robotics simulation. Isaac Sim with Nova Carter is the selected starting point; **installation, simulator execution, sensor integration and experiments remain pending** as of 6 December 2026.
+Build a reproducible simulation and benchmarking platform connecting 3D vision, multi-sensor fusion and robotics simulation. As of 6 December 2026, **Isaac Sim 4.5.0 headless RTX rendering, initial WebRTC access, Hello World and Nova Carter loading, visible sensor nodes and an initial stationary physics check are confirmed in the discussion**. Sensor data, motion control, ROS 2 integration and dataset/algorithm experiments remain pending; WebRTC continuity is unreliable.
 
-The [daily research log](../logs/2026-12-06.md) records the initial environment checks reported in the paper_reading discussion. Vulkan GPU enumeration is an environment check, not proof of Isaac Sim compatibility or RTX rendering.
+The [daily research log](../logs/2026-12-06.md) records the environment, observed performance, evidence limits and next checks from paper_reading. These are reported session results, not tests rerun during documentation. Internal host identifiers and IP addresses are omitted from this public wiki.
 
 ## Three research lines
 
@@ -20,16 +20,21 @@ Continue the existing [OpenVINS](openvins.md) and [FAST-LIVO2](fastlivo2.md) rep
 
 **Isaac Sim → Nova Carter → ROS 2 Bridge → synchronized sensor dataset and ground truth → algorithm benchmarks → evaluation**
 
-The intended sensor suite includes RGB/stereo cameras, a Hesai XT32 LiDAR and an IMU. Exact Nova Carter asset contents, sensor models, ROS 2 support and functionality in the initially selected Isaac Sim 4.5.0 must be checked before implementation. This is a target configuration, not an inventory already verified in a running simulator.
+The loaded `Nova_Carter_ROS.usd` asset has visible nodes for 4 Hawk assemblies, 4 Owl assemblies, 2 RPLidar components, `PandarXT_32_10hz` and `chassis_imu`. Node presence is confirmed; camera images, point clouds, IMU samples, actual rates and calibration remain unverified. ROS 2 Bridge startup failed and requires diagnosis.
 
 Keep scene geometry, ground-truth poses, calibration, coordinate-frame conventions, sensor timestamps, trajectories and recording settings with each dataset. Plan to record rosbag2 and export trajectories in a common evaluation format.
 
 ## Phase 1 — Simulation infrastructure
 
-- [ ] Complete the Isaac Sim package download, integrity check and user-level installation.
-- [ ] Validate compatibility with the existing server driver through an actual headless run and RTX rendering test.
-- [ ] Establish WebRTC access.
-- [ ] Load Nova Carter and verify its available sensors.
+- [x] Complete user-level Isaac Sim 4.5.0 installation and launch.
+- [x] Demonstrate headless RTX rendering on RTX 4090 / driver 570.144 / Ubuntu 22.04.4.
+- [x] Establish initial WebRTC access with client 1.0.6.
+- [x] Load Hello World and Nova Carter; inspect visible sensor nodes.
+- [x] Pass an initial stationary physics sanity check, as reported by the user.
+- [ ] Record package integrity checksum and reproducible launch/configuration details.
+- [ ] Diagnose intermittent streaming disconnects with correlated client/server logs; SSL error -101 is not a confirmed cause.
+- [ ] Verify Hawk camera images, LiDAR point clouds, IMU samples and sensor parameters.
+- [ ] Verify controlled robot motion and sustained physics behavior.
 - [ ] Configure the ROS 2 Bridge and verify topics, message types, frames and simulation time.
 - [ ] Record RGB, LiDAR, IMU and ground truth; inspect synchronization and calibration.
 - [ ] Export and replay a first rosbag2 dataset.
@@ -81,4 +86,4 @@ These are planned research questions; no calibration factory or calibration expe
 
 Reuse existing implementations and reference platforms. Record software commits and versions, scene/configuration identifiers, random seeds, dataset settings and evaluation conventions. Keep shared-server changes within the user environment; avoid unnecessary driver or system changes. Bound automated experiment time and disk usage.
 
-Immediate priority after the discussion is to improve slides and prepare for two meetings in the week of 7 December 2026. Resume the installation/headless milestone after that preparation.
+On 7 December 2026, resume at step 29: verify Hawk camera images, then LiDAR, IMU and controlled motion; diagnose ROS 2 Bridge and streaming. Continue slide and meeting preparation in parallel. Static observations of 58–59 FPS at 1280 × 720 and about 2–3 GB VRAM do not establish active sensor performance or streaming stability.

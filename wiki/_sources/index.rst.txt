@@ -5,8 +5,9 @@ Learning notes, implementation details and reproducible experiments.
 
 Research connects learning-based 3D computer vision, multi-sensor fusion,
 and robotics simulation with AI-assisted experiment design. The Isaac Sim /
-Nova Carter roadmap is currently at planning and initial environment checks;
-installation and experiments remain pending.
+Nova Carter platform has demonstrated headless RTX rendering, initial WebRTC
+access, asset loading and a stationary physics sanity check. Sensor output,
+motion and ROS 2 remain unverified; streaming stability needs diagnosis.
 
 .. toctree::
    :maxdepth: 2

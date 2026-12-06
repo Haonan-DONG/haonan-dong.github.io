@@ -89,16 +89,20 @@
 <p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Experiment Log</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#planning-and-environment-checks-2026-12-06">Planning and environment checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#research-decisions">Research decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#planned-implementation">Planned implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#engineering-lessons">Engineering lessons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#next-session-2026-12-07">Next session — 2026-12-07</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#next-milestone">Next milestone</a></li>
 </ul>
 </li>
@@ -164,9 +168,9 @@
 </tr>
 </tbody>
 </table>
-<section id="planning-and-environment-checks-2026-12-06">
-<h2>Planning and environment checks — 2026-12-06<a class="headerlink" href="#planning-and-environment-checks-2026-12-06" title="Link to this heading"></a></h2>
-<p>The <a class="reference internal" href="logs/2026-12-06.html"><span class="std std-doc">Isaac Sim / Nova Carter research log</span></a> records initial server checks and the planned simulation platform. Headless Vulkan device enumeration and package URL accessibility were reported; Isaac Sim installation, RTX rendering, sensor recording and algorithm experiments remain pending. This is a planning record, not a completed simulation experiment.</p>
+<section id="isaac-sim-deployment-and-initial-checks-2026-12-06">
+<h2>Isaac Sim deployment and initial checks — 2026-12-06<a class="headerlink" href="#isaac-sim-deployment-and-initial-checks-2026-12-06" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="logs/2026-12-06.html"><span class="std std-doc">Isaac Sim / Nova Carter research log</span></a> records Isaac Sim 4.5.0 headless RTX rendering, WebRTC client 1.0.6 access, Hello World / Nova Carter loading and an initial stationary physics check reported OK. Static observations: 58–59 FPS at 1280 × 720, about 2–3 GB VRAM; ping: 43 packets, 0% loss, 0.128 ms average. Visible sensor nodes do not establish data output. ROS 2 Bridge startup failed and WebRTC disconnects remain unresolved; client SSL error -101 is not a confirmed cause. Camera/LiDAR/IMU output, motion, recording and algorithm evaluation remain pending. Simulator tests were not rerun during this documentation update.</p>
 <p>See <a class="reference internal" href="projects/openvins.html"><span class="std std-doc">OpenVINS</span></a> for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.</p>
 <p>See <a class="reference internal" href="projects/fastlivo2.html"><span class="std std-doc">FAST-LIVO2</span></a> for the build fixes, Livox message compatibility changes and camera-topic diagnosis.</p>
 <p>For each experiment, retain the command, metrics, plots, interpretation and limitations.</p>

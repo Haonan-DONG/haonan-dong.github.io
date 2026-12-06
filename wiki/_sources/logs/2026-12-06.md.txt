@@ -2,25 +2,64 @@
 
 ## Summary and evidence boundary
 
-Defined the Isaac Sim/Nova Carter research direction and reviewed the initial server environment. This record summarizes the paper_reading conversation; the server checks were reported there and were not rerun during this documentation update.
+Defined the Isaac Sim/Nova Carter research direction and completed initial deployment and simulator checks. This record summarizes the later paper_reading discussion and the user's confirmed summary, updating the earlier planning-only entry. Tests were reported there and were not rerun during this documentation update; attached screenshots and raw simulator logs are not included here.
 
-**Status: research planning and initial environment checks completed; installation, implementation and experimental validation pending.**
+**Status: Isaac Sim 4.5.0 headless RTX rendering, initial WebRTC access, Hello World and Nova Carter loading, visible sensor nodes and an initial stationary physics check confirmed in the discussion. Sensor data, commanded motion, ROS 2 communication and dataset/algorithm experiments remain unverified.**
 
 ## Completed environment checks reported in the discussion
 
 | Item | Reported observation | What it establishes |
 | --- | --- | --- |
-| Server | node-177, Ubuntu 22.04.4 LTS | Initial host/OS identification |
+| Simulation server | Ubuntu 22.04.4 LTS | Internal host identifier redacted |
 | CPU and memory | Intel Core i9-13900K, 32 logical processors, about 125 GiB RAM | Reported hardware inventory |
 | GPU and driver | RTX 4090, 24 GB VRAM, NVIDIA driver 570.144 | Reported GPU/driver inventory |
 | Disk | More than 100 GB available was confirmed | Initial space check, to recheck before download |
 | Vulkan prerequisites | NVIDIA ICD configuration and Vulkan/NVIDIA libraries present | Prerequisite files found |
-| Vulkan query | Headless initialization and RTX 4090 enumeration succeeded; Vulkan API 1.4.303 reported | Device enumeration only; full RTX rendering remains untested |
+| Graphics checks | EGL/Vulkan checks completed; headless Vulkan initialization and RTX 4090 enumeration succeeded; Vulkan API 1.4.303 reported | Prerequisite checks, followed by the actual simulator run below |
 | Package URL | User reported HTTP 200 for the proposed Isaac Sim 4.5.0 standalone package URL | URL accessibility at the time of the discussion |
 
-The Vulkan test tool was downloaded/extracted in the user directory according to the discussion. No system-level software installation, driver update or permission change was reported. Isaac Sim 4.5.0 was selected for an initial trial; compatibility with the current driver has not been demonstrated by running Isaac Sim.
+The Vulkan test tool was downloaded/extracted in the user directory according to the discussion. Deployment was reported without changing the NVIDIA driver, user groups, firewall or system permissions, and without installing VirtualGL. The actual run demonstrates this observed setup, not general driver compatibility across workloads.
 
-A download command was proposed after the HTTP 200 check. **Completion of the package download, extraction and installation was not confirmed.**
+The later discussion confirms a working Isaac Sim 4.5.0 installation and headless RTX Real-Time rendering. A package integrity checksum and full reproducible launch configuration were not recorded.
+
+## Deployment and measured observations
+
+Operator path: Windows remote desktop → separate RTX 3070 Ti client workstation running WebRTC Streaming Client 1.0.6 Linux AppImage → simulation server running Isaac Sim headless on RTX 4090.
+
+Internal host identifiers and IP addresses are omitted from this public record. The server address was corrected during troubleshooting; the earlier address must not be reused. Retain the actual corrected endpoint in private operational records.
+
+| Observation | Reported result | Evidence boundary |
+| --- | --- | --- |
+| Scene/assets | Hello World and `Nova_Carter_ROS.usd` loaded | Robot eventually appeared after an initial period with no visible loading response; delay cause unknown |
+| Static viewport | About 58–59 FPS, about 17 ms frame time, 1280 × 720 | Simple/static scene observation, not an active sensor benchmark |
+| GPU memory | About 2–3 GB | Early/simple scene observations, not peak memory under active sensors |
+| LAN ping | 43 packets, 0% loss, average 0.128 ms | ICMP sample, not WebRTC latency or proof of UDP stream health |
+| Ping maximum / variation | Maximum 0.183 ms, mdev 0.022 ms | Same reported sample |
+| Initial physics test | User reported stationary robot was OK after Play | No motion command sent; duration and numerical physics measurements not recorded |
+
+The stationary check is an initial sanity test; commanded motion, sustained contact stability and sensor output were not validated.
+
+## Visible sensor structure
+
+| Component | Visible count / node | Verification status |
+| --- | --- | --- |
+| Hawk camera assemblies | 4: front, left, right, back | Stage structure only |
+| Owl camera assemblies | 4 | Stage structure only |
+| RPLidar components | 2: front and rear | Stage structure only |
+| 3D LiDAR | `XT_32` → `PandarXT_32_10hz` | Node visible; name suggests 10 Hz configuration, actual profile/rate not checked |
+| Chassis IMU | `chassis_imu` | Node visible; samples not checked |
+
+Camera images, LiDAR point clouds, IMU samples, intrinsics/extrinsics, timestamps and coordinate frames remain unverified.
+
+## Open issues and hypotheses
+
+| Issue | Observed / reported evidence | Unresolved boundary |
+| --- | --- | --- |
+| ROS 2 Bridge | Startup failed | Root cause, ROS environment, libraries and DDS configuration remain to be diagnosed; no working topics demonstrated |
+| WebRTC continuity | Intermittent disconnects requiring reload/reconnection | Initial access works; sustained stability and the client/server/transport cause remain unverified |
+| Client SSL error | `ssl_client_socket_impl.cc(878)`, `handshake failed`, `SSL error code 1`, `net_error -101` | No evidence establishes that this error caused the WebRTC disconnects |
+
+Healthy ping results do not rule out WebRTC transport, encoding or application faults. Proxy interference, asset loading stalls, client behavior, server errors and UDP issues are hypotheses, not diagnoses. Proposed environment/log checks were not confirmed completed. No SSL verification bypass or firewall change is established as a fix.
 
 ## Research decisions
 
@@ -30,16 +69,19 @@ Selected Isaac Sim with Nova Carter as the initial platform for a unified resear
 2. Camera-LiDAR-IMU calibration and state estimation, with OpenVINS/FAST-LIO2 baselines and observability studies.
 3. Robotics simulation, programmable scene editing, synthetic data generation and AI-assisted experimental design.
 
-The intended data suite is RGB/stereo, Hesai XT32 LiDAR, IMU, ROS 2 communication, ground-truth poses and scene geometry. Exact asset/sensor availability and support in Isaac Sim 4.5.0 remain to be verified.
+The intended data suite is RGB/stereo, Hesai XT32 LiDAR, IMU, ROS 2 communication, ground-truth poses and scene geometry. Visible asset structure is now recorded above; actual output and integration remain to be verified.
 
 See the [full research roadmap](../projects/isaac-sim.md) for phase details.
 
 ## Planned implementation
 
-- [ ] Complete and verify the download and user-level Isaac Sim installation.
-- [ ] Run headless and test RTX rendering with the existing driver.
-- [ ] Establish WebRTC streaming.
-- [ ] Load Nova Carter, verify sensors and configure the ROS 2 Bridge.
+- [x] Complete user-level Isaac Sim 4.5.0 installation and launch.
+- [x] Demonstrate headless RTX rendering with the existing driver.
+- [x] Establish initial WebRTC access with client 1.0.6.
+- [x] Load Hello World and Nova Carter; inspect visible sensor nodes.
+- [x] Pass an initial stationary physics sanity check, as reported by the user.
+- [ ] Record package checksum and reproducible launch/configuration details.
+- [ ] Verify sensor outputs and controlled motion; fix ROS 2 Bridge and streaming stability.
 - [ ] Record/replay RGB, LiDAR, IMU and ground truth in rosbag2.
 - [ ] Run VGGT and evaluate its trajectory against matching ground truth.
 - [ ] Add common evaluation for OpenVINS, FAST-LIO2 and other methods.
@@ -58,10 +100,21 @@ No simulator dataset, algorithm benchmark, trajectory metric, scene-editing agen
 
 ## Immediate priorities
 
-Continue improving presentation slides and prepare for two meetings next week, including English presentation practice. Resume the first simulation milestone after meeting preparation.
+Continue improving presentation slides and preparing for two meetings next week, including English presentation practice, alongside the next simulation session.
+
+## Next session — 2026-12-07
+
+Resume at **step 29: verify Hawk camera images**, using the existing installation.
+
+1. Stop simulation, expand the front Hawk assembly, identify a Camera prim, switch the viewport to it if available, then Play. Check image rendering, mounting direction and performance; record evidence.
+2. Inspect `PandarXT_32_10hz` configuration and visualize the LiDAR point cloud. Verify actual scan rate, sensor profile and frame rather than inferring them from its name.
+3. Read IMU samples and check timestamps, units and frame conventions.
+4. Send a controlled motion command and verify pose/velocity and physics behavior. Add a useful indoor scene after the minimum checks pass.
+5. Diagnose ROS 2 Bridge startup using complete startup logs and ROS/RMW/library/Conda environment details. Verify topics, message types, frames and simulation time before recording data.
+6. Diagnose streaming with synchronized client/server logs at disconnect, checking WebRTC, timeout, NVENC and transport events, plus proxy environment. Record session duration and reconnect counts; test one hypothesis at a time.
 
 ## Next milestone
 
 **Isaac Sim → Nova Carter → ROS 2 → sensor dataset → VGGT → ground-truth trajectory evaluation.**
 
-The next confirmed completion should be an actual headless simulator run; all downstream steps remain planned.
+The next milestone is verified sensor output and communication, followed by a reproducible dataset; downstream algorithm and calibration results remain planned.

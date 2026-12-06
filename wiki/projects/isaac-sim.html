@@ -89,16 +89,20 @@
 <p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../experiments.html#planning-and-environment-checks-2026-12-06">Planning and environment checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#research-decisions">Research decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#planned-implementation">Planned implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#engineering-lessons">Engineering lessons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-session-2026-12-07">Next session — 2026-12-07</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-milestone">Next milestone</a></li>
 </ul>
 </li>
@@ -142,8 +146,8 @@
 <h1>Isaac Sim / Nova Carter Research Roadmap<a class="headerlink" href="#isaac-sim-nova-carter-research-roadmap" title="Link to this heading"></a></h1>
 <section id="goal-and-current-status">
 <h2>Goal and current status<a class="headerlink" href="#goal-and-current-status" title="Link to this heading"></a></h2>
-<p>Build a reproducible simulation and benchmarking platform connecting 3D vision, multi-sensor fusion and robotics simulation. Isaac Sim with Nova Carter is the selected starting point; <strong>installation, simulator execution, sensor integration and experiments remain pending</strong> as of 6 December 2026.</p>
-<p>The <a class="reference internal" href="../logs/2026-12-06.html"><span class="std std-doc">daily research log</span></a> records the initial environment checks reported in the paper_reading discussion. Vulkan GPU enumeration is an environment check, not proof of Isaac Sim compatibility or RTX rendering.</p>
+<p>Build a reproducible simulation and benchmarking platform connecting 3D vision, multi-sensor fusion and robotics simulation. As of 6 December 2026, <strong>Isaac Sim 4.5.0 headless RTX rendering, initial WebRTC access, Hello World and Nova Carter loading, visible sensor nodes and an initial stationary physics check are confirmed in the discussion</strong>. Sensor data, motion control, ROS 2 integration and dataset/algorithm experiments remain pending; WebRTC continuity is unreliable.</p>
+<p>The <a class="reference internal" href="../logs/2026-12-06.html"><span class="std std-doc">daily research log</span></a> records the environment, observed performance, evidence limits and next checks from paper_reading. These are reported session results, not tests rerun during documentation. Internal host identifiers and IP addresses are omitted from this public wiki.</p>
 </section>
 <section id="three-research-lines">
 <h2>Three research lines<a class="headerlink" href="#three-research-lines" title="Link to this heading"></a></h2>
@@ -174,16 +178,21 @@
 <section id="intended-platform-and-data-flow">
 <h2>Intended platform and data flow<a class="headerlink" href="#intended-platform-and-data-flow" title="Link to this heading"></a></h2>
 <p><strong>Isaac Sim → Nova Carter → ROS 2 Bridge → synchronized sensor dataset and ground truth → algorithm benchmarks → evaluation</strong></p>
-<p>The intended sensor suite includes RGB/stereo cameras, a Hesai XT32 LiDAR and an IMU. Exact Nova Carter asset contents, sensor models, ROS 2 support and functionality in the initially selected Isaac Sim 4.5.0 must be checked before implementation. This is a target configuration, not an inventory already verified in a running simulator.</p>
+<p>The loaded <code class="docutils literal notranslate"><span class="pre">Nova_Carter_ROS.usd</span></code> asset has visible nodes for 4 Hawk assemblies, 4 Owl assemblies, 2 RPLidar components, <code class="docutils literal notranslate"><span class="pre">PandarXT_32_10hz</span></code> and <code class="docutils literal notranslate"><span class="pre">chassis_imu</span></code>. Node presence is confirmed; camera images, point clouds, IMU samples, actual rates and calibration remain unverified. ROS 2 Bridge startup failed and requires diagnosis.</p>
 <p>Keep scene geometry, ground-truth poses, calibration, coordinate-frame conventions, sensor timestamps, trajectories and recording settings with each dataset. Plan to record rosbag2 and export trajectories in a common evaluation format.</p>
 </section>
 <section id="phase-1-simulation-infrastructure">
 <h2>Phase 1 — Simulation infrastructure<a class="headerlink" href="#phase-1-simulation-infrastructure" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>[ ] Complete the Isaac Sim package download, integrity check and user-level installation.</p></li>
-<li><p>[ ] Validate compatibility with the existing server driver through an actual headless run and RTX rendering test.</p></li>
-<li><p>[ ] Establish WebRTC access.</p></li>
-<li><p>[ ] Load Nova Carter and verify its available sensors.</p></li>
+<li><p>[x] Complete user-level Isaac Sim 4.5.0 installation and launch.</p></li>
+<li><p>[x] Demonstrate headless RTX rendering on RTX 4090 / driver 570.144 / Ubuntu 22.04.4.</p></li>
+<li><p>[x] Establish initial WebRTC access with client 1.0.6.</p></li>
+<li><p>[x] Load Hello World and Nova Carter; inspect visible sensor nodes.</p></li>
+<li><p>[x] Pass an initial stationary physics sanity check, as reported by the user.</p></li>
+<li><p>[ ] Record package integrity checksum and reproducible launch/configuration details.</p></li>
+<li><p>[ ] Diagnose intermittent streaming disconnects with correlated client/server logs; SSL error -101 is not a confirmed cause.</p></li>
+<li><p>[ ] Verify Hawk camera images, LiDAR point clouds, IMU samples and sensor parameters.</p></li>
+<li><p>[ ] Verify controlled robot motion and sustained physics behavior.</p></li>
 <li><p>[ ] Configure the ROS 2 Bridge and verify topics, message types, frames and simulation time.</p></li>
 <li><p>[ ] Record RGB, LiDAR, IMU and ground truth; inspect synchronization and calibration.</p></li>
 <li><p>[ ] Export and replay a first rosbag2 dataset.</p></li>
@@ -233,7 +242,7 @@
 <section id="reproducibility-and-next-actions">
 <h2>Reproducibility and next actions<a class="headerlink" href="#reproducibility-and-next-actions" title="Link to this heading"></a></h2>
 <p>Reuse existing implementations and reference platforms. Record software commits and versions, scene/configuration identifiers, random seeds, dataset settings and evaluation conventions. Keep shared-server changes within the user environment; avoid unnecessary driver or system changes. Bound automated experiment time and disk usage.</p>
-<p>Immediate priority after the discussion is to improve slides and prepare for two meetings in the week of 7 December 2026. Resume the installation/headless milestone after that preparation.</p>
+<p>On 7 December 2026, resume at step 29: verify Hawk camera images, then LiDAR, IMU and controlled motion; diagnose ROS 2 Bridge and streaming. Continue slide and meeting preparation in parallel. Static observations of 58–59 FPS at 1280 × 720 and about 2–3 GB VRAM do not establish active sensor performance or streaming stability.</p>
 </section>
 </section>
 

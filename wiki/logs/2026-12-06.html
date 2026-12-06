@@ -89,16 +89,20 @@
 <p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../experiments.html#planning-and-environment-checks-2026-12-06">Planning and environment checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Daily Research Log — 2026-12-06</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#research-decisions">Research decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#planned-implementation">Planned implementation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#engineering-lessons">Engineering lessons</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-session-2026-12-07">Next session — 2026-12-07</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#next-milestone">Next milestone</a></li>
 </ul>
 </li>
@@ -142,8 +146,8 @@
 <h1>Daily Research Log — 2026-12-06<a class="headerlink" href="#daily-research-log-2026-12-06" title="Link to this heading"></a></h1>
 <section id="summary-and-evidence-boundary">
 <h2>Summary and evidence boundary<a class="headerlink" href="#summary-and-evidence-boundary" title="Link to this heading"></a></h2>
-<p>Defined the Isaac Sim/Nova Carter research direction and reviewed the initial server environment. This record summarizes the paper_reading conversation; the server checks were reported there and were not rerun during this documentation update.</p>
-<p><strong>Status: research planning and initial environment checks completed; installation, implementation and experimental validation pending.</strong></p>
+<p>Defined the Isaac Sim/Nova Carter research direction and completed initial deployment and simulator checks. This record summarizes the later paper_reading discussion and the user’s confirmed summary, updating the earlier planning-only entry. Tests were reported there and were not rerun during this documentation update; attached screenshots and raw simulator logs are not included here.</p>
+<p><strong>Status: Isaac Sim 4.5.0 headless RTX rendering, initial WebRTC access, Hello World and Nova Carter loading, visible sensor nodes and an initial stationary physics check confirmed in the discussion. Sensor data, commanded motion, ROS 2 communication and dataset/algorithm experiments remain unverified.</strong></p>
 </section>
 <section id="completed-environment-checks-reported-in-the-discussion">
 <h2>Completed environment checks reported in the discussion<a class="headerlink" href="#completed-environment-checks-reported-in-the-discussion" title="Link to this heading"></a></h2>
@@ -155,9 +159,9 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Server</p></td>
-<td><p>node-177, Ubuntu 22.04.4 LTS</p></td>
-<td><p>Initial host/OS identification</p></td>
+<tr class="row-even"><td><p>Simulation server</p></td>
+<td><p>Ubuntu 22.04.4 LTS</p></td>
+<td><p>Internal host identifier redacted</p></td>
 </tr>
 <tr class="row-odd"><td><p>CPU and memory</p></td>
 <td><p>Intel Core i9-13900K, 32 logical processors, about 125 GiB RAM</p></td>
@@ -175,9 +179,9 @@
 <td><p>NVIDIA ICD configuration and Vulkan/NVIDIA libraries present</p></td>
 <td><p>Prerequisite files found</p></td>
 </tr>
-<tr class="row-odd"><td><p>Vulkan query</p></td>
-<td><p>Headless initialization and RTX 4090 enumeration succeeded; Vulkan API 1.4.303 reported</p></td>
-<td><p>Device enumeration only; full RTX rendering remains untested</p></td>
+<tr class="row-odd"><td><p>Graphics checks</p></td>
+<td><p>EGL/Vulkan checks completed; headless Vulkan initialization and RTX 4090 enumeration succeeded; Vulkan API 1.4.303 reported</p></td>
+<td><p>Prerequisite checks, followed by the actual simulator run below</p></td>
 </tr>
 <tr class="row-even"><td><p>Package URL</p></td>
 <td><p>User reported HTTP 200 for the proposed Isaac Sim 4.5.0 standalone package URL</p></td>
@@ -185,8 +189,108 @@
 </tr>
 </tbody>
 </table>
-<p>The Vulkan test tool was downloaded/extracted in the user directory according to the discussion. No system-level software installation, driver update or permission change was reported. Isaac Sim 4.5.0 was selected for an initial trial; compatibility with the current driver has not been demonstrated by running Isaac Sim.</p>
-<p>A download command was proposed after the HTTP 200 check. <strong>Completion of the package download, extraction and installation was not confirmed.</strong></p>
+<p>The Vulkan test tool was downloaded/extracted in the user directory according to the discussion. Deployment was reported without changing the NVIDIA driver, user groups, firewall or system permissions, and without installing VirtualGL. The actual run demonstrates this observed setup, not general driver compatibility across workloads.</p>
+<p>The later discussion confirms a working Isaac Sim 4.5.0 installation and headless RTX Real-Time rendering. A package integrity checksum and full reproducible launch configuration were not recorded.</p>
+</section>
+<section id="deployment-and-measured-observations">
+<h2>Deployment and measured observations<a class="headerlink" href="#deployment-and-measured-observations" title="Link to this heading"></a></h2>
+<p>Operator path: Windows remote desktop → separate RTX 3070 Ti client workstation running WebRTC Streaming Client 1.0.6 Linux AppImage → simulation server running Isaac Sim headless on RTX 4090.</p>
+<p>Internal host identifiers and IP addresses are omitted from this public record. The server address was corrected during troubleshooting; the earlier address must not be reused. Retain the actual corrected endpoint in private operational records.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Observation</p></th>
+<th class="head"><p>Reported result</p></th>
+<th class="head"><p>Evidence boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scene/assets</p></td>
+<td><p>Hello World and <code class="docutils literal notranslate"><span class="pre">Nova_Carter_ROS.usd</span></code> loaded</p></td>
+<td><p>Robot eventually appeared after an initial period with no visible loading response; delay cause unknown</p></td>
+</tr>
+<tr class="row-odd"><td><p>Static viewport</p></td>
+<td><p>About 58–59 FPS, about 17 ms frame time, 1280 × 720</p></td>
+<td><p>Simple/static scene observation, not an active sensor benchmark</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU memory</p></td>
+<td><p>About 2–3 GB</p></td>
+<td><p>Early/simple scene observations, not peak memory under active sensors</p></td>
+</tr>
+<tr class="row-odd"><td><p>LAN ping</p></td>
+<td><p>43 packets, 0% loss, average 0.128 ms</p></td>
+<td><p>ICMP sample, not WebRTC latency or proof of UDP stream health</p></td>
+</tr>
+<tr class="row-even"><td><p>Ping maximum / variation</p></td>
+<td><p>Maximum 0.183 ms, mdev 0.022 ms</p></td>
+<td><p>Same reported sample</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initial physics test</p></td>
+<td><p>User reported stationary robot was OK after Play</p></td>
+<td><p>No motion command sent; duration and numerical physics measurements not recorded</p></td>
+</tr>
+</tbody>
+</table>
+<p>The stationary check is an initial sanity test; commanded motion, sustained contact stability and sensor output were not validated.</p>
+</section>
+<section id="visible-sensor-structure">
+<h2>Visible sensor structure<a class="headerlink" href="#visible-sensor-structure" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Visible count / node</p></th>
+<th class="head"><p>Verification status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hawk camera assemblies</p></td>
+<td><p>4: front, left, right, back</p></td>
+<td><p>Stage structure only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Owl camera assemblies</p></td>
+<td><p>4</p></td>
+<td><p>Stage structure only</p></td>
+</tr>
+<tr class="row-even"><td><p>RPLidar components</p></td>
+<td><p>2: front and rear</p></td>
+<td><p>Stage structure only</p></td>
+</tr>
+<tr class="row-odd"><td><p>3D LiDAR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XT_32</span></code> → <code class="docutils literal notranslate"><span class="pre">PandarXT_32_10hz</span></code></p></td>
+<td><p>Node visible; name suggests 10 Hz configuration, actual profile/rate not checked</p></td>
+</tr>
+<tr class="row-even"><td><p>Chassis IMU</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chassis_imu</span></code></p></td>
+<td><p>Node visible; samples not checked</p></td>
+</tr>
+</tbody>
+</table>
+<p>Camera images, LiDAR point clouds, IMU samples, intrinsics/extrinsics, timestamps and coordinate frames remain unverified.</p>
+</section>
+<section id="open-issues-and-hypotheses">
+<h2>Open issues and hypotheses<a class="headerlink" href="#open-issues-and-hypotheses" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>Observed / reported evidence</p></th>
+<th class="head"><p>Unresolved boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ROS 2 Bridge</p></td>
+<td><p>Startup failed</p></td>
+<td><p>Root cause, ROS environment, libraries and DDS configuration remain to be diagnosed; no working topics demonstrated</p></td>
+</tr>
+<tr class="row-odd"><td><p>WebRTC continuity</p></td>
+<td><p>Intermittent disconnects requiring reload/reconnection</p></td>
+<td><p>Initial access works; sustained stability and the client/server/transport cause remain unverified</p></td>
+</tr>
+<tr class="row-even"><td><p>Client SSL error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssl_client_socket_impl.cc(878)</span></code>, <code class="docutils literal notranslate"><span class="pre">handshake</span> <span class="pre">failed</span></code>, <code class="docutils literal notranslate"><span class="pre">SSL</span> <span class="pre">error</span> <span class="pre">code</span> <span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">net_error</span> <span class="pre">-101</span></code></p></td>
+<td><p>No evidence establishes that this error caused the WebRTC disconnects</p></td>
+</tr>
+</tbody>
+</table>
+<p>Healthy ping results do not rule out WebRTC transport, encoding or application faults. Proxy interference, asset loading stalls, client behavior, server errors and UDP issues are hypotheses, not diagnoses. Proposed environment/log checks were not confirmed completed. No SSL verification bypass or firewall change is established as a fix.</p>
 </section>
 <section id="research-decisions">
 <h2>Research decisions<a class="headerlink" href="#research-decisions" title="Link to this heading"></a></h2>
@@ -196,16 +300,19 @@
 <li><p>Camera-LiDAR-IMU calibration and state estimation, with OpenVINS/FAST-LIO2 baselines and observability studies.</p></li>
 <li><p>Robotics simulation, programmable scene editing, synthetic data generation and AI-assisted experimental design.</p></li>
 </ol>
-<p>The intended data suite is RGB/stereo, Hesai XT32 LiDAR, IMU, ROS 2 communication, ground-truth poses and scene geometry. Exact asset/sensor availability and support in Isaac Sim 4.5.0 remain to be verified.</p>
+<p>The intended data suite is RGB/stereo, Hesai XT32 LiDAR, IMU, ROS 2 communication, ground-truth poses and scene geometry. Visible asset structure is now recorded above; actual output and integration remain to be verified.</p>
 <p>See the <a class="reference internal" href="../projects/isaac-sim.html"><span class="std std-doc">full research roadmap</span></a> for phase details.</p>
 </section>
 <section id="planned-implementation">
 <h2>Planned implementation<a class="headerlink" href="#planned-implementation" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>[ ] Complete and verify the download and user-level Isaac Sim installation.</p></li>
-<li><p>[ ] Run headless and test RTX rendering with the existing driver.</p></li>
-<li><p>[ ] Establish WebRTC streaming.</p></li>
-<li><p>[ ] Load Nova Carter, verify sensors and configure the ROS 2 Bridge.</p></li>
+<li><p>[x] Complete user-level Isaac Sim 4.5.0 installation and launch.</p></li>
+<li><p>[x] Demonstrate headless RTX rendering with the existing driver.</p></li>
+<li><p>[x] Establish initial WebRTC access with client 1.0.6.</p></li>
+<li><p>[x] Load Hello World and Nova Carter; inspect visible sensor nodes.</p></li>
+<li><p>[x] Pass an initial stationary physics sanity check, as reported by the user.</p></li>
+<li><p>[ ] Record package checksum and reproducible launch/configuration details.</p></li>
+<li><p>[ ] Verify sensor outputs and controlled motion; fix ROS 2 Bridge and streaming stability.</p></li>
 <li><p>[ ] Record/replay RGB, LiDAR, IMU and ground truth in rosbag2.</p></li>
 <li><p>[ ] Run VGGT and evaluate its trajectory against matching ground truth.</p></li>
 <li><p>[ ] Add common evaluation for OpenVINS, FAST-LIO2 and other methods.</p></li>
@@ -226,12 +333,24 @@
 </section>
 <section id="immediate-priorities">
 <h2>Immediate priorities<a class="headerlink" href="#immediate-priorities" title="Link to this heading"></a></h2>
-<p>Continue improving presentation slides and prepare for two meetings next week, including English presentation practice. Resume the first simulation milestone after meeting preparation.</p>
+<p>Continue improving presentation slides and preparing for two meetings next week, including English presentation practice, alongside the next simulation session.</p>
+</section>
+<section id="next-session-2026-12-07">
+<h2>Next session — 2026-12-07<a class="headerlink" href="#next-session-2026-12-07" title="Link to this heading"></a></h2>
+<p>Resume at <strong>step 29: verify Hawk camera images</strong>, using the existing installation.</p>
+<ol class="arabic simple">
+<li><p>Stop simulation, expand the front Hawk assembly, identify a Camera prim, switch the viewport to it if available, then Play. Check image rendering, mounting direction and performance; record evidence.</p></li>
+<li><p>Inspect <code class="docutils literal notranslate"><span class="pre">PandarXT_32_10hz</span></code> configuration and visualize the LiDAR point cloud. Verify actual scan rate, sensor profile and frame rather than inferring them from its name.</p></li>
+<li><p>Read IMU samples and check timestamps, units and frame conventions.</p></li>
+<li><p>Send a controlled motion command and verify pose/velocity and physics behavior. Add a useful indoor scene after the minimum checks pass.</p></li>
+<li><p>Diagnose ROS 2 Bridge startup using complete startup logs and ROS/RMW/library/Conda environment details. Verify topics, message types, frames and simulation time before recording data.</p></li>
+<li><p>Diagnose streaming with synchronized client/server logs at disconnect, checking WebRTC, timeout, NVENC and transport events, plus proxy environment. Record session duration and reconnect counts; test one hypothesis at a time.</p></li>
+</ol>
 </section>
 <section id="next-milestone">
 <h2>Next milestone<a class="headerlink" href="#next-milestone" title="Link to this heading"></a></h2>
 <p><strong>Isaac Sim → Nova Carter → ROS 2 → sensor dataset → VGGT → ground-truth trajectory evaluation.</strong></p>
-<p>The next confirmed completion should be an actual headless simulator run; all downstream steps remain planned.</p>
+<p>The next milestone is verified sensor output and communication, followed by a reproducible dataset; downstream algorithm and calibration results remain planned.</p>
 </section>
 </section>
 
