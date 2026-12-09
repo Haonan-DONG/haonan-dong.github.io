@@ -6,6 +6,10 @@
 | 2026-12-05 | Can I reproduce camera-LiDAR-IMU estimation with FAST-LIVO2 on ROS2 Humble? | Community port, `humble` branch; commit not recorded | Bright Screen Wall; converted ROS2 bag and supplied Avia launch | Build passed after Vikit build-type and Sophus target fixes. Runtime worked after explicitly remapping the compressed-image input. Accuracy and clean launch restart remain to be checked. |
 | 2026-12-09 | Can I establish a GNSS PPP baseline with GREAT-PVT? | Not recorded | PPPFLT_2023305; static dual-frequency float XML; HARB and GODN | Source build passed. Located nested sample files and reviewed the matching configuration. Linux path and separate-output preparation supplied; first PPP run pending. |
 
+## Isaac Sim deployment and initial checks — 2026-12-06
+
+The [Isaac Sim / Nova Carter research log](logs/2026-12-06.md) records Isaac Sim 4.5.0 headless RTX rendering, WebRTC client 1.0.6 access, Hello World / Nova Carter loading and an initial stationary physics check reported OK. Static observations: 58–59 FPS at 1280 × 720, about 2–3 GB VRAM; ping: 43 packets, 0% loss, 0.128 ms average. Visible sensor nodes do not establish data output. ROS 2 Bridge startup failed and WebRTC disconnects remain unresolved; client SSL error -101 is not a confirmed cause. Camera/LiDAR/IMU output, motion, recording and algorithm evaluation remain pending. Simulator tests were not rerun during this documentation update.
+
 See [OpenVINS](projects/openvins.md) for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.
 
 See [FAST-LIVO2](projects/fastlivo2.md) for the build fixes, Livox message compatibility changes and camera-topic diagnosis.

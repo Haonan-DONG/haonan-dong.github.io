@@ -20,7 +20,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="New Project" href="project-template.html" />
+    <link rel="next" title="Daily Research Log — 2026-12-06" href="logs/2026-12-06.html" />
     <link rel="prev" title="GNSS positioning with GREAT PVT" href="projects/great-pvt.html" />
 </head>
 
@@ -74,6 +74,17 @@
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#references">References</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="projects/isaac-sim.html">Isaac Sim / Nova Carter Research Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#three-research-lines">Three research lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#intended-platform-and-data-flow">Intended platform and data flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#phase-1-simulation-infrastructure">Phase 1 — Simulation infrastructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#phase-2-algorithm-benchmarking">Phase 2 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#phase-3-ai-scene-editing-agent">Phase 3 — AI Scene Editing Agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#phase-4-virtual-calibration-factory">Phase 4 — Virtual Calibration Factory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/isaac-sim.html#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="projects/great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#goal-and-current-progress">Goal and current progress</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#build-from-source">Build from source</a></li>
@@ -87,7 +98,24 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Experiment Log</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Experiment Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#research-decisions">Research decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#planned-implementation">Planned implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#engineering-lessons">Engineering lessons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#next-session-2026-12-07">Next session — 2026-12-07</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logs/2026-12-06.html#next-milestone">Next milestone</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="project-template.html">New Project</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="project-template.html#question">Question</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project-template.html#method-and-assumptions">Method and assumptions</a></li>
@@ -156,10 +184,14 @@
 </tr>
 </tbody>
 </table>
+<section id="isaac-sim-deployment-and-initial-checks-2026-12-06">
+<h2>Isaac Sim deployment and initial checks — 2026-12-06<a class="headerlink" href="#isaac-sim-deployment-and-initial-checks-2026-12-06" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="logs/2026-12-06.html"><span class="std std-doc">Isaac Sim / Nova Carter research log</span></a> records Isaac Sim 4.5.0 headless RTX rendering, WebRTC client 1.0.6 access, Hello World / Nova Carter loading and an initial stationary physics check reported OK. Static observations: 58–59 FPS at 1280 × 720, about 2–3 GB VRAM; ping: 43 packets, 0% loss, 0.128 ms average. Visible sensor nodes do not establish data output. ROS 2 Bridge startup failed and WebRTC disconnects remain unresolved; client SSL error -101 is not a confirmed cause. Camera/LiDAR/IMU output, motion, recording and algorithm evaluation remain pending. Simulator tests were not rerun during this documentation update.</p>
 <p>See <a class="reference internal" href="projects/openvins.html"><span class="std std-doc">OpenVINS</span></a> for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.</p>
 <p>See <a class="reference internal" href="projects/fastlivo2.html"><span class="std std-doc">FAST-LIVO2</span></a> for the build fixes, Livox message compatibility changes and camera-topic diagnosis.</p>
 <p>For each experiment, retain the command, metrics, plots, interpretation and limitations.</p>
 <p>See <a class="reference internal" href="projects/great-pvt.html"><span class="std std-doc">GNSS positioning with GREAT PVT</span></a> for the sample configuration and the next step to resume.</p>
+</section>
 </section>
 
 
@@ -167,7 +199,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="projects/great-pvt.html" class="btn btn-neutral float-left" title="GNSS positioning with GREAT PVT" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="project-template.html" class="btn btn-neutral float-right" title="New Project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="logs/2026-12-06.html" class="btn btn-neutral float-right" title="Daily Research Log — 2026-12-06" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
