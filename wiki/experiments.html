@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="New Project" href="project-template.html" />
-    <link rel="prev" title="FAST-LIVO2" href="projects/fastlivo2.html" />
+    <link rel="prev" title="GNSS positioning with GREAT PVT" href="projects/great-pvt.html" />
 </head>
 
 <body class="wy-body-for-nav">
@@ -72,6 +72,16 @@
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#next-experiment">Next experiment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/fastlivo2.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="projects/great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#goal-and-current-progress">Goal and current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#locate-the-matching-sample-configuration">Locate the matching sample configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#first-experiment-configuration">First experiment configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#prepare-linux-paths-and-separate-outputs">Prepare Linux paths and separate outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#resume-here">Resume here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/great-pvt.html#references">References</a></li>
 </ul>
 </li>
 </ul>
@@ -138,18 +148,25 @@
 <td><p>Bright Screen Wall; converted ROS2 bag and supplied Avia launch</p></td>
 <td><p>Build passed after Vikit build-type and Sophus target fixes. Runtime worked after explicitly remapping the compressed-image input. Accuracy and clean launch restart remain to be checked.</p></td>
 </tr>
+<tr class="row-even"><td><p>2026-12-09</p></td>
+<td><p>Can I establish a GNSS PPP baseline with GREAT-PVT?</p></td>
+<td><p>Not recorded</p></td>
+<td><p>PPPFLT_2023305; static dual-frequency float XML; HARB and GODN</p></td>
+<td><p>Source build passed. Located nested sample files and reviewed the matching configuration. Linux path and separate-output preparation supplied; first PPP run pending.</p></td>
+</tr>
 </tbody>
 </table>
 <p>See <a class="reference internal" href="projects/openvins.html"><span class="std std-doc">OpenVINS</span></a> for the conversion commands, the Humble metadata fix and the unresolved calibration and image-rate checks.</p>
 <p>See <a class="reference internal" href="projects/fastlivo2.html"><span class="std std-doc">FAST-LIVO2</span></a> for the build fixes, Livox message compatibility changes and camera-topic diagnosis.</p>
 <p>For each experiment, retain the command, metrics, plots, interpretation and limitations.</p>
+<p>See <a class="reference internal" href="projects/great-pvt.html"><span class="std std-doc">GNSS positioning with GREAT PVT</span></a> for the sample configuration and the next step to resume.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="projects/fastlivo2.html" class="btn btn-neutral float-left" title="FAST-LIVO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="projects/great-pvt.html" class="btn btn-neutral float-left" title="GNSS positioning with GREAT PVT" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="project-template.html" class="btn btn-neutral float-right" title="New Project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

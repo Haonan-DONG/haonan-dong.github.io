@@ -1,0 +1,284 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GNSS positioning with GREAT PVT &mdash; Haonan Dong | Multisensor Fusion  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
+
+
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Experiment Log" href="../experiments.html" />
+    <link rel="prev" title="FAST-LIVO2" href="fastlivo2.html" />
+</head>
+
+<body class="wy-body-for-nav">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0e7490" >
+
+
+
+          <a href="../index.html" class="icon icon-home">
+            Haonan Dong | Multisensor Fusion
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="openvins.html">OpenVINS</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#research-question">Research question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#next-check">Next check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#reading">Reading</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openvins.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fastlivo2.html">FAST-LIVO2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#goal-and-current-result">Goal and current result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#environment-and-source">Environment and source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#workspace-and-dependencies">Workspace and dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#build-fixes">Build fixes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#declare-the-vikit-build-type">Declare the Vikit build type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#supply-the-sophus-include-path-through-its-target">Supply the Sophus include path through its target</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#build-packages-in-order">Build packages in order</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#prepare-the-dataset">Prepare the dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#diagnose-the-missing-reconstruction">Diagnose the missing reconstruction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#references">References</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">GNSS positioning with GREAT PVT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#goal-and-current-progress">Goal and current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#locate-the-matching-sample-configuration">Locate the matching sample configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-experiment-configuration">First experiment configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prepare-linux-paths-and-separate-outputs">Prepare Linux paths and separate outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#resume-here">Resume here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#equations-and-implementation">Equations and implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#reproduction-instructions">Reproduction instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#limitations-and-next-experiment">Limitations and next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0e7490" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Haonan Dong | Multisensor Fusion</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">GNSS positioning with GREAT PVT</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/projects/great-pvt.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+
+  <section id="gnss-positioning-with-great-pvt">
+<h1>GNSS positioning with GREAT PVT<a class="headerlink" href="#gnss-positioning-with-great-pvt" title="Link to this heading"></a></h1>
+<section id="goal-and-current-progress">
+<h2>Goal and current progress<a class="headerlink" href="#goal-and-current-progress" title="Link to this heading"></a></h2>
+<p>I am adding GNSS precise positioning to my multisensor fusion learning, alongside OpenVINS and FAST-LIVO2. I chose <a class="reference external" href="https://github.com/GREAT-WHU/GREAT-PVT">GREAT-PVT</a>, developed by the Wuhan University GREAT group, to study PPP observation models and estimation through a working example.</p>
+<p>On 9 December 2026, I completed the source build, extracted the supplied PPP sample and inspected its configuration. The first PPP processing run is still pending. No positioning accuracy or convergence result has been measured yet.</p>
+</section>
+<section id="build-from-source">
+<h2>Build from source<a class="headerlink" href="#build-from-source" title="Link to this heading"></a></h2>
+<p>GREAT-PVT is a standalone C++ application; it does not need to be built in a ROS2 workspace. The repository used in this session is at <code class="docutils literal notranslate"><span class="pre">~/code/GREAT-PVT</span></code> on Ubuntu. The exact source commit has not yet been recorded.</p>
+<p>From the repository root, the build commands were:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>src<span class="w"> </span>-B<span class="w"> </span>src/build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+cmake<span class="w"> </span>--build<span class="w"> </span>src/build<span class="w"> </span>--config<span class="w"> </span>Release<span class="w"> </span>-j2
+</pre></div>
+</div>
+<p>The build completed successfully. The next session should record <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code> and the generated executable location before running the sample.</p>
+</section>
+<section id="locate-the-matching-sample-configuration">
+<h2>Locate the matching sample configuration<a class="headerlink" href="#locate-the-matching-sample-configuration" title="Link to this heading"></a></h2>
+<p>The supplied archive is <code class="docutils literal notranslate"><span class="pre">sample_data/PPPFLT_2023305.zip</span></code>. Extraction into an identically named directory produced a nested folder:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sample_data/
+  PPPFLT_2023305/
+    PPPFLT_2023305/
+      xml/
+      obs/
+      gnss/
+      model/
+      upd/
+      result/
+</pre></div>
+</div>
+<p>The initial <code class="docutils literal notranslate"><span class="pre">find</span></code> command used <code class="docutils literal notranslate"><span class="pre">-maxdepth</span> <span class="pre">2</span></code> and showed no files because of this additional nesting. Searching without that depth limit located the XML configurations and supplied reference results.</p>
+<p>The general template <code class="docutils literal notranslate"><span class="pre">doc/GREAT_PPP.xml</span></code> was configured for 9 February 2024 and different inputs. Instead of editing that template to fit a 2023 sample, I selected the configuration bundled with the sample:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xml/GREAT_PPPFLT_static_DF_Float.xml
+</pre></div>
+</div>
+<p>The sample also includes static and kinematic configurations, float and fixed solutions, and supplied <code class="docutils literal notranslate"><span class="pre">.flt</span></code> result files. These existing results are references, not outputs generated during this session.</p>
+</section>
+<section id="first-experiment-configuration">
+<h2>First experiment configuration<a class="headerlink" href="#first-experiment-configuration" title="Link to this heading"></a></h2>
+<p>Start with static, dual-frequency, float PPP to reproduce a baseline before studying ambiguity fixing.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Value inspected in the sample XML</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Processing date</p></td>
+<td><p>1 November 2023, 00:00:00 to 23:59:30</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampling interval</p></td>
+<td><p>30 seconds</p></td>
+</tr>
+<tr class="row-even"><td><p>Stations</p></td>
+<td><p>HARB and GODN</p></td>
+</tr>
+<tr class="row-odd"><td><p>Constellations</p></td>
+<td><p>GPS, Galileo, BDS and GLONASS</p></td>
+</tr>
+<tr class="row-even"><td><p>Observation combination</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAW_ALL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of frequencies</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Kinematic mode</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos_kin:</span> <span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Ambiguity fixing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fix_mode:</span> <span class="pre">NO</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Elevation cutoff</p></td>
+<td><p>7 degrees</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimator selection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLT</span></code>, with filter method <code class="docutils literal notranslate"><span class="pre">srcf</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The configuration enables phase observations and estimates tropospheric and ionospheric parameters. Its input paths include RINEX observations, broadcast navigation, precise satellite clocks and orbits, antenna corrections and other model files. The UPD input is commented out in this float configuration.</p>
+</section>
+<section id="prepare-linux-paths-and-separate-outputs">
+<h2>Prepare Linux paths and separate outputs<a class="headerlink" href="#prepare-linux-paths-and-separate-outputs" title="Link to this heading"></a></h2>
+<p>The bundled configuration uses Windows-style backslashes. The next step is to make a local copy with forward slashes and direct output to <code class="docutils literal notranslate"><span class="pre">result_local</span></code>, preserving the supplied <code class="docutils literal notranslate"><span class="pre">result</span></code> directory and original XML.</p>
+<p>The following preparation commands were provided at the end of the session; their execution and the existence of the generated file still need confirmation:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/code/GREAT-PVT/sample_data/PPPFLT_2023305/PPPFLT_2023305
+
+python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">from pathlib import Path</span>
+
+<span class="s">src = Path('xml/GREAT_PPPFLT_static_DF_Float.xml')</span>
+<span class="s">text = src.read_text()</span>
+<span class="s">text = text.replace('\\', '/')</span>
+<span class="s">text = text.replace('./result/', './result_local/')</span>
+
+<span class="s">Path('result_local').mkdir(exist_ok=True)</span>
+<span class="s">Path('xml/static_float_linux.xml').write_text(text)</span>
+<span class="s">print('Created xml/static_float_linux.xml')</span>
+<span class="s">PY</span>
+
+find<span class="w"> </span>~/code/GREAT-PVT<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'GREAT_PVT'</span><span class="w"> </span>-executable
+</pre></div>
+</div>
+<p>Relative inputs such as <code class="docutils literal notranslate"><span class="pre">obs/harb3050.23o</span></code> are intended to resolve from the inner sample directory shown above. Keep that working directory when running the example, and verify that each configured input exists.</p>
+</section>
+<section id="resume-here">
+<h2>Resume here<a class="headerlink" href="#resume-here" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Confirm <code class="docutils literal notranslate"><span class="pre">xml/static_float_linux.xml</span></code> exists and its output paths point to <code class="docutils literal notranslate"><span class="pre">result_local</span></code>.</p></li>
+<li><p>Locate the compiled <code class="docutils literal notranslate"><span class="pre">GREAT_PVT</span></code> executable and record the source commit.</p></li>
+<li><p>From the inner sample directory, run the executable with <code class="docutils literal notranslate"><span class="pre">-x</span> <span class="pre">xml/static_float_linux.xml</span></code>, using its actual executable path.</p></li>
+<li><p>Inspect the console output and newly generated <code class="docutils literal notranslate"><span class="pre">.flt</span></code> files before comparing them with the supplied reference results.</p></li>
+</ol>
+<p>After reproducing the example, trace the pseudorange and carrier-phase residuals and the estimated receiver position, clock, atmospheric parameters and ambiguities. GNSS integration with the visual-LiDAR-inertial pipeline is a later task.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/GREAT-WHU/GREAT-PVT">GREAT-PVT source, build instructions and sample data</a></p></li>
+<li><p><a class="reference external" href="https://github.com/GREAT-WHU/GREAT-PVT/tree/main/doc">GREAT-PVT documentation and configuration templates</a></p></li>
+<li><p><a class="reference external" href="https://github.com/GREAT-WHU/GREAT-PVT/tree/main/sample_data">Supplied sample archives</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fastlivo2.html" class="btn btn-neutral float-left" title="FAST-LIVO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../experiments.html" class="btn btn-neutral float-right" title="Experiment Log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+</body>
+</html>

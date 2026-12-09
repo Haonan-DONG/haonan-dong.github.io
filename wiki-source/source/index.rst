@@ -9,6 +9,7 @@ Learning notes, implementation details and reproducible experiments.
 
    projects/openvins
    projects/fastlivo2
+   projects/great-pvt
 
 .. toctree::
    :maxdepth: 1
