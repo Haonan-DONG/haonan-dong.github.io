@@ -16,6 +16,7 @@ motion and ROS 2 remain unverified; streaming stability needs diagnosis.
    projects/openvins
    projects/fastlivo2
    projects/isaac-sim
+   projects/carla-simulation
    projects/great-pvt
 
 .. toctree::
