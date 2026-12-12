@@ -24,4 +24,5 @@ motion and ROS 2 remain unverified; streaming stability needs diagnosis.
 
    experiments
    logs/2026-12-06
+   logs/2026-12-12
    project-template

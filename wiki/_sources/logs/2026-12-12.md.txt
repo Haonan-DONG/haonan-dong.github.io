@@ -1,0 +1,75 @@
+# Daily Research Log — 2026-12-12
+
+## Summary and evidence boundary
+
+CARLA 1.0 was installed on Ubuntu 22.04 as an outdoor simulation platform for autonomous navigation and mobile mapping. UAV mapping is a possible extension, not a validated flight-dynamics capability. Headless startup, Python API connection, map discovery and autonomous vehicle motion were reported successful. The first RGB camera test encountered a Vulkan out-of-memory crash. Tests were not rerun during this documentation update.
+
+## Environment and startup
+
+The Linux Shipping package uses Unreal Engine 5. Initial GPU memory usage was reported as 4221 MiB. The proposed startup command was:
+
+```bash
+./CarlaUnreal.sh -RenderOffScreen -quality-level=Low
+```
+
+The exact final launch flags and GPU inventory for this run were not independently recorded. Python 3.10 was selected for the supplied wheel:
+
+```bash
+conda create -n carla python=3.10 -y
+conda activate carla
+pip install carla-1.0-cp310-cp310-linux_x86_64.whl
+pip install numpy pygame
+```
+
+## Client connection and vehicle test
+
+The Python client connected to localhost on port 2000. Reported output:
+
+```text
+Client version: 1.0
+Server version: 1.0
+Current map: Carla/Maps/Town10HD_Opt
+Available maps: ['Town10HD_Opt', 'EmptyMap', 'Town12', 'Town15']
+```
+
+A vehicle was spawned from the blueprint library and autonomous driving was enabled with `vehicle.set_autopilot(True)`. Reading the vehicle transform and observing position changes was reported successful. The script destroys the spawned vehicle when stopped.
+
+## RGB camera test and Vulkan failure
+
+The initial proposed camera configuration was 1280 × 720, 90° FOV, a 0.1 s sensor tick (requested 10 Hz), and translation (1.5, 0, 2.0) m relative to the vehicle, with zero rotation. Images were intended to be saved as PNG files. Successful image acquisition has not been confirmed.
+
+```text
+LowLevelFatalError [File:./Runtime/VulkanRHI/Private/VulkanMemory.cpp] [Line: 3114]
+Out Of Memory, trying to allocate 134217728 bytes
+Signal 11 caught.
+Segmentation fault (core dumped)
+```
+
+The failed allocation was 128 MiB. GPU memory availability at the time of failure, other workloads, and a possible rendering resource issue remain to be investigated. The error alone does not establish a memory leak.
+
+## Next experiment
+
+Inspect GPU memory and monitor it during a clean restart:
+
+```bash
+nvidia-smi
+watch -n 1 nvidia-smi
+```
+
+Try the proposed lower-load settings (not yet validated):
+
+```bash
+./CarlaUnreal.sh -RenderOffScreen -quality-level=Low -ResX=640 -ResY=480
+```
+
+```python
+camera_bp.set_attribute("image_size_x", "640")
+camera_bp.set_attribute("image_size_y", "480")
+camera_bp.set_attribute("sensor_tick", "0.2")
+```
+
+Confirm actual image output and sampling rate before adding LiDAR, IMU, radar or GNSS. Avoid stopping other users' GPU processes.
+
+## Research direction
+
+The intended progression is synchronized camera/LiDAR/IMU and ground truth, followed by raw GNSS simulation and benchmarking FAST-LIO2, FAST-LIVO2, GVINS and GLIO. Raw GNSS observations, per-point LiDAR timing, coordinate conventions, ROS integration and algorithm accuracy remain unverified. Keep the data interface independent of the simulator so Isaac Sim and future UAV platforms can reuse it.

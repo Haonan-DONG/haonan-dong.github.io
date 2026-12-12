@@ -17,3 +17,7 @@ See [FAST-LIVO2](projects/fastlivo2.md) for the build fixes, Livox message compa
 For each experiment, retain the command, metrics, plots, interpretation and limitations.
 
 See [GNSS positioning with GREAT PVT](projects/great-pvt.md) for the sample configuration and the next step to resume.
+
+## CARLA installation and initial testing — 2026-12-12
+
+CARLA 1.0 headless startup, matching Python client/server versions and autonomous vehicle motion were reported successful. The initial RGB camera test failed with a Vulkan allocation error; root cause and reduced-load settings remain unverified. See the [daily research log](logs/2026-12-12.md).
