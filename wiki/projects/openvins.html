@@ -48,11 +48,19 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">OpenVINS</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#research-question">Research question</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#current-progress">Current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#carla-mono-imu-run-on-13-december-2026">CARLA mono IMU run on 13 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calibration-files-and-coordinate-conventions">Calibration files and coordinate conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#diagnose-the-failed-initialization">Diagnose the failed initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rebuild-and-replay">Rebuild and replay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-this-run-establishes">What this run establishes</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reproduce-the-conversion">Reproduce the conversion</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#what-i-learned">What I learned</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#next-check">Next check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#earlier-tum-vi-follow-up">Earlier TUM VI follow up</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reading">Reading</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#equation-and-code-study">Equation and code study</a></li>
 </ul>
@@ -85,6 +93,18 @@
 <li class="toctree-l2"><a class="reference internal" href="isaac-sim.html#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="carla-simulation.html">CARLA Simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#platform-architecture">Platform architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-1-basic-simulation">Phase 1 — Basic simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#first-synchronized-dataset">First synchronized dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#sensor-mounting-and-camera-model">Sensor mounting and camera model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#next-experiment">Next experiment</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="great-pvt.html#goal-and-current-progress">Goal and current progress</a></li>
 <li class="toctree-l2"><a class="reference internal" href="great-pvt.html#build-from-source">Build from source</a></li>
@@ -100,6 +120,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#carla-installation-and-initial-testing-2026-12-12">CARLA installation and initial testing — 2026-12-12</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
@@ -116,7 +137,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-milestone">Next milestone</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-12.html">Daily Research Log — 2026-12-12</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-12.html">Daily Research Log — 2026-12-12</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#environment-and-startup">Environment and startup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#client-connection-and-vehicle-test">Client connection and vehicle test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#rgb-camera-test-and-vulkan-failure">RGB camera test and Vulkan failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#research-direction">Research direction</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
@@ -162,7 +191,83 @@
 <section id="current-progress">
 <h2>Current progress<a class="headerlink" href="#current-progress" title="Link to this heading"></a></h2>
 <p>On 5 December 2026, I completed the data preparation and playback stage for a TUM-VI ROS1 bag in ROS2 Humble. The converted SQLite3 bag initially failed to load because of a QoS metadata format mismatch. After correcting the empty QoS fields, the bag played successfully.</p>
-<p>OpenVINS was compiled earlier. Successful playback is the current milestone; a stable TUM-VI trajectory and quantitative accuracy evaluation remain to be verified.</p>
+<p>On 13 December 2026, I configured a CARLA dataset and successfully initialized OpenVINS in mono-IMU mode. The recording shows feature tracking, sparse points and a moving VIO path. CARLA stereo operation and quantitative trajectory accuracy remain unverified. The earlier TUM-VI playback result is a separate baseline whose trajectory evaluation also remains pending.</p>
+</section>
+<section id="carla-mono-imu-run-on-13-december-2026">
+<span id="carla-openvins-run"></span><h2>CARLA mono IMU run on 13 December 2026<a class="headerlink" href="#carla-mono-imu-run-on-13-december-2026" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="carla-simulation.html"><span class="std std-doc">CARLA project</span></a> documents the simulation platform, exporter, coordinate conversion and dataset limitations. This section records the estimator-specific setup and debugging.</p>
+<section id="recording-and-observed-result">
+<h3>Recording and observed result<a class="headerlink" href="#recording-and-observed-result" title="Link to this heading"></a></h3>
+<p>The supplied 40-second recording shows a <code class="docutils literal notranslate"><span class="pre">zvupt</span></code> startup overlay, followed by <code class="docutils literal notranslate"><span class="pre">CAM:0</span></code>, tracked image features, sparse 3D points and a moving green VIO path. RViz changes from a global warning to OK in the sampled frames. This is qualitative evidence of an initialized mono-IMU run; a checked Path GT display does not establish a valid ground-truth comparison.</p>
+<video controls preload="metadata" playsinline style="width:100%;max-width:1100px" aria-label="OpenVINS mono IMU run on a CARLA dataset, 13 December 2026">
+  <source src="/media/videos/openvins-carla-2026-12-13.mp4" type="video/mp4">
+  <a href="/media/videos/openvins-carla-2026-12-13.mp4">Download the OpenVINS CARLA recording</a>
+</video></section>
+<section id="calibration-files-and-coordinate-conventions">
+<h3>Calibration files and coordinate conventions<a class="headerlink" href="#calibration-files-and-coordinate-conventions" title="Link to this heading"></a></h3>
+<p>I used the official <code class="docutils literal notranslate"><span class="pre">config/euroc_mav</span></code> structure to create a separate <code class="docutils literal notranslate"><span class="pre">config/carla</span></code> directory. The working default is now mono-IMU with startup ZUPT; both camera calibrations are retained for a future stereo test.</p>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="../_downloads/4455c2ec324006f08970ecc03de41029/openvins_carla_config.zip"><code class="xref download docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">ZIP</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/fae7ddf7bd409e6e2b35de733aa5c427/estimator_config.yaml"><code class="xref download docutils literal notranslate"><span class="pre">estimator_config.yaml</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/5e5b4f62775d0f6dfcba68ca70f46751/kalibr_imucam_chain.yaml"><code class="xref download docutils literal notranslate"><span class="pre">kalibr_imucam_chain.yaml</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/5826e1aa67ce79dbdc1f81dc98d354d0/kalibr_imu_chain.yaml"><code class="xref download docutils literal notranslate"><span class="pre">kalibr_imu_chain.yaml</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="../_downloads/49e0663000021dcf44f1b41f09fc4bb4/README.md"><code class="xref download docutils literal notranslate"><span class="pre">Configuration</span> <span class="pre">README</span></code></a></p></li>
+</ul>
+<p>The cameras use pinhole/radtan with zero distortion, resolution <code class="docutils literal notranslate"><span class="pre">[640,</span> <span class="pre">480]</span></code> and intrinsics <code class="docutils literal notranslate"><span class="pre">[320,</span> <span class="pre">320,</span> <span class="pre">320,</span> <span class="pre">240]</span></code>. Topics are <code class="docutils literal notranslate"><span class="pre">/cam0/image_mono</span></code>, <code class="docutils literal notranslate"><span class="pre">/cam1/image_mono</span></code> and <code class="docutils literal notranslate"><span class="pre">/imu/data</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">T_imu_cam</span></code> maps camera optical coordinates into the ROS IMU frame. Camera-to-IMU rotation is the same for both cameras:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>R_imu_cam = [[0, 0, 1], [-1, 0, 0], [0, -1, 0]]
+t_imu_cam0 = [1.5,  0.12, 0.5] metres
+t_imu_cam1 = [1.5, -0.12, 0.5] metres
+</pre></div>
+</div>
+<p>These transforms were derived from the supplied mounts and checked against the converter’s explicit optical-axis rotation and ROS coordinate mapping. Initial camera-IMU time offset is zero because simulation timestamps are preserved; timestamp-level validation is still required. Online intrinsic, extrinsic and time-offset calibration are disabled for the first baseline. IMU noise parameters remain positive EuRoC-template starting weights, not calibrated CARLA noise statistics.</p>
+</section>
+<section id="diagnose-the-failed-initialization">
+<h3>Diagnose the failed initialization<a class="headerlink" href="#diagnose-the-failed-initialization" title="Link to this heading"></a></h3>
+<p>The initial stereo attempt failed; switching to mono alone did not resolve initialization. The log initially reported too few feature matches, then began computing disparity and repeatedly printed:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[init]: failed static init: no accel jerk detected
+</pre></div>
+</div>
+<p>The persistent blocker was the initialization policy rather than the early feature-count warning. With <code class="docutils literal notranslate"><span class="pre">try_zupt:</span> <span class="pre">false</span></code>, OpenVINS waits for IMU excitation after a stationary interval. The provided log shows that this condition was not met. A smooth, low-noise simulated startup is a plausible contributor, but the excitation statistics were not measured in this session.</p>
+<p>The successful change was:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">try_zupt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">zupt_only_at_beginning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>ZUPT means zero-velocity update. Enabling it lets the initializer accept a stationary interval without waiting for a jerk; it does not skip the stationary checks. OpenVINS can estimate gravity direction and initial biases under its zero-velocity assumption. The second setting restricts zero-velocity updates to startup. The exporter defaults to a 2-second stopped period, and the CARLA configuration uses a 1-second initialization window. A new recording must include a suitable stationary interval before these settings are reused.</p>
+<p>The relevant behavior is implemented in <a class="reference external" href="https://github.com/rpng/open_vins/blob/master/ov_msckf/src/core/VioManagerHelper.cpp">VioManagerHelper.cpp</a> and <a class="reference external" href="https://github.com/rpng/open_vins/blob/master/ov_init/src/static/StaticInitializer.cpp">StaticInitializer.cpp</a>. No estimator source change was needed for this fix.</p>
+</section>
+<section id="rebuild-and-replay">
+<h3>Rebuild and replay<a class="headerlink" href="#rebuild-and-replay" title="Link to this heading"></a></h3>
+<p>Copy the downloaded <code class="docutils literal notranslate"><span class="pre">carla</span></code> folder into your local OpenVINS <code class="docutils literal notranslate"><span class="pre">config</span></code> directory. From the ROS2 workspace root, with Conda inactive:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--symlink-install<span class="w"> </span>--packages-up-to<span class="w"> </span>ov_msckf
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+
+ros2<span class="w"> </span>launch<span class="w"> </span>ov_msckf<span class="w"> </span>subscribe.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>config:<span class="o">=</span>carla<span class="w"> </span>max_cameras:<span class="o">=</span><span class="m">1</span><span class="w"> </span>use_stereo:<span class="o">=</span><span class="nb">false</span><span class="w"> </span>rviz_enable:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>Alternatively, pass <code class="docutils literal notranslate"><span class="pre">config_path:=/absolute/path/to/config/carla/estimator_config.yaml</span></code> to select the edited file directly. This avoids confusion between a source configuration and an older installed copy.</p>
+<p>In a second sourced terminal, replay the bag from the beginning. Replace the example bag path with the actual dataset location:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>/path/to/carla_bags/run01<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rate<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--topics<span class="w"> </span>/imu/data<span class="w"> </span>/cam0/image_mono<span class="w"> </span>/clock
+</pre></div>
+</div>
+<p>The bag already contains <code class="docutils literal notranslate"><span class="pre">/clock</span></code>; do not add another clock publisher via <code class="docutils literal notranslate"><span class="pre">--clock</span></code>. No LiDAR, recorded ground truth or simulator TF is needed as an estimator input in this mono-IMU baseline. Set simulated time on visualization consumers as needed for the installed ROS2/OpenVINS version.</p>
+</section>
+<section id="what-this-run-establishes">
+<h3>What this run establishes<a class="headerlink" href="#what-this-run-establishes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Camera and IMU data reach OpenVINS, and initialization succeeds with startup ZUPT.</p></li>
+<li><p>Calibration must be derived for the actual optical and IMU frames, rather than copied from EuRoC or TUM-VI.</p></li>
+<li><p>Read beyond transient feature warnings to identify the repeated failure condition.</p></li>
+<li><p>Match the initialization policy to the recording’s startup motion before changing estimator complexity.</p></li>
+</ul>
+<p>Next, save the estimated trajectory, transform the CARLA vehicle-origin reference to the IMU origin and apply a consistent world-frame alignment before measuring error. The IMU is mounted 1.5 m above the vehicle origin, so the reference translation must include <code class="docutils literal notranslate"><span class="pre">R_world_base</span> <span class="pre">*</span> <span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">1.5]</span></code>. Validate IMU specific-force and rotation signs, then test stereo separately. Successful initialization and an RViz path do not establish metric accuracy or long-term stability.</p>
+</section>
 </section>
 <section id="from-setup-to-dataset-playback">
 <h2>From setup to dataset playback<a class="headerlink" href="#from-setup-to-dataset-playback" title="Link to this heading"></a></h2>
@@ -265,8 +370,8 @@ ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </sp
 <li><p>Bag playback confirms data access. Feature tracking, initialization, trajectory stability and trajectory error need separate checks.</p></li>
 </ul>
 </section>
-<section id="next-check">
-<h2>Next check<a class="headerlink" href="#next-check" title="Link to this heading"></a></h2>
+<section id="earlier-tum-vi-follow-up">
+<h2>Earlier TUM VI follow up<a class="headerlink" href="#earlier-tum-vi-follow-up" title="Link to this heading"></a></h2>
 <p>Use the official <a class="reference external" href="https://github.com/rpng/open_vins/tree/master/config/tum_vi">OpenVINS TUM-VI configuration</a>, with calibration matching the downloaded image resolution. Check <code class="docutils literal notranslate"><span class="pre">/imu0</span></code>, <code class="docutils literal notranslate"><span class="pre">/cam0/image_raw</span></code> and <code class="docutils literal notranslate"><span class="pre">/cam1/image_raw</span></code> against the bag before launching the estimator. Do not retain the TII-specific parameter edits.</p>
 <p>The metadata screenshots list approximately 141.05 seconds, 28,122 IMU messages and only 281 images per camera. Those counts imply about 199 Hz IMU and 2 Hz images over the bag duration. Confirm the downloaded sequence and image timestamp intervals before treating this as the usual TUM-VI baseline; the standard dataset is documented with 20 Hz images. The reason for this lower image count has not yet been established.</p>
 <p>TUM-VI can start with motion, so initialization also deserves attention. The <a class="reference external" href="https://docs.openvins.com/gs-datasets.html">OpenVINS dataset notes</a> discuss static initialization thresholds and the <code class="docutils literal notranslate"><span class="pre">init_dyn_use</span></code> option.</p>

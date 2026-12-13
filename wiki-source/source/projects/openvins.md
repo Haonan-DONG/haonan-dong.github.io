@@ -8,7 +8,101 @@ How do camera measurements correct IMU propagation, and how can I reproduce a re
 
 On 5 December 2026, I completed the data preparation and playback stage for a TUM-VI ROS1 bag in ROS2 Humble. The converted SQLite3 bag initially failed to load because of a QoS metadata format mismatch. After correcting the empty QoS fields, the bag played successfully.
 
-OpenVINS was compiled earlier. Successful playback is the current milestone; a stable TUM-VI trajectory and quantitative accuracy evaluation remain to be verified.
+On 13 December 2026, I configured a CARLA dataset and successfully initialized OpenVINS in mono-IMU mode. The recording shows feature tracking, sparse points and a moving VIO path. CARLA stereo operation and quantitative trajectory accuracy remain unverified. The earlier TUM-VI playback result is a separate baseline whose trajectory evaluation also remains pending.
+
+(carla-openvins-run)=
+## CARLA mono IMU run on 13 December 2026
+
+The [CARLA project](carla-simulation.md) documents the simulation platform, exporter, coordinate conversion and dataset limitations. This section records the estimator-specific setup and debugging.
+
+### Recording and observed result
+
+The supplied 40-second recording shows a `zvupt` startup overlay, followed by `CAM:0`, tracked image features, sparse 3D points and a moving green VIO path. RViz changes from a global warning to OK in the sampled frames. This is qualitative evidence of an initialized mono-IMU run; a checked Path GT display does not establish a valid ground-truth comparison.
+
+```{raw} html
+<video controls preload="metadata" playsinline style="width:100%;max-width:1100px" aria-label="OpenVINS mono IMU run on a CARLA dataset, 13 December 2026">
+  <source src="/media/videos/openvins-carla-2026-12-13.mp4" type="video/mp4">
+  <a href="/media/videos/openvins-carla-2026-12-13.mp4">Download the OpenVINS CARLA recording</a>
+</video>
+```
+
+### Calibration files and coordinate conventions
+
+I used the official `config/euroc_mav` structure to create a separate `config/carla` directory. The working default is now mono-IMU with startup ZUPT; both camera calibrations are retained for a future stereo test.
+
+- {download}`Configuration ZIP <../_static/code/openvins/openvins_carla_config.zip>`
+- {download}`estimator_config.yaml <../_static/code/openvins/carla/estimator_config.yaml>`
+- {download}`kalibr_imucam_chain.yaml <../_static/code/openvins/carla/kalibr_imucam_chain.yaml>`
+- {download}`kalibr_imu_chain.yaml <../_static/code/openvins/carla/kalibr_imu_chain.yaml>`
+- {download}`Configuration README <../_static/code/openvins/carla/README.md>`
+
+The cameras use pinhole/radtan with zero distortion, resolution `[640, 480]` and intrinsics `[320, 320, 320, 240]`. Topics are `/cam0/image_mono`, `/cam1/image_mono` and `/imu/data`.
+
+`T_imu_cam` maps camera optical coordinates into the ROS IMU frame. Camera-to-IMU rotation is the same for both cameras:
+
+```text
+R_imu_cam = [[0, 0, 1], [-1, 0, 0], [0, -1, 0]]
+t_imu_cam0 = [1.5,  0.12, 0.5] metres
+t_imu_cam1 = [1.5, -0.12, 0.5] metres
+```
+
+These transforms were derived from the supplied mounts and checked against the converter's explicit optical-axis rotation and ROS coordinate mapping. Initial camera-IMU time offset is zero because simulation timestamps are preserved; timestamp-level validation is still required. Online intrinsic, extrinsic and time-offset calibration are disabled for the first baseline. IMU noise parameters remain positive EuRoC-template starting weights, not calibrated CARLA noise statistics.
+
+### Diagnose the failed initialization
+
+The initial stereo attempt failed; switching to mono alone did not resolve initialization. The log initially reported too few feature matches, then began computing disparity and repeatedly printed:
+
+```text
+[init]: failed static init: no accel jerk detected
+```
+
+The persistent blocker was the initialization policy rather than the early feature-count warning. With `try_zupt: false`, OpenVINS waits for IMU excitation after a stationary interval. The provided log shows that this condition was not met. A smooth, low-noise simulated startup is a plausible contributor, but the excitation statistics were not measured in this session.
+
+The successful change was:
+
+```yaml
+try_zupt: true
+zupt_only_at_beginning: true
+```
+
+ZUPT means zero-velocity update. Enabling it lets the initializer accept a stationary interval without waiting for a jerk; it does not skip the stationary checks. OpenVINS can estimate gravity direction and initial biases under its zero-velocity assumption. The second setting restricts zero-velocity updates to startup. The exporter defaults to a 2-second stopped period, and the CARLA configuration uses a 1-second initialization window. A new recording must include a suitable stationary interval before these settings are reused.
+
+The relevant behavior is implemented in [VioManagerHelper.cpp](https://github.com/rpng/open_vins/blob/master/ov_msckf/src/core/VioManagerHelper.cpp) and [StaticInitializer.cpp](https://github.com/rpng/open_vins/blob/master/ov_init/src/static/StaticInitializer.cpp). No estimator source change was needed for this fix.
+
+### Rebuild and replay
+
+Copy the downloaded `carla` folder into your local OpenVINS `config` directory. From the ROS2 workspace root, with Conda inactive:
+
+```bash
+source /opt/ros/humble/setup.bash
+CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build \
+  --symlink-install --packages-up-to ov_msckf
+source install/setup.bash
+
+ros2 launch ov_msckf subscribe.launch.py \
+  config:=carla max_cameras:=1 use_stereo:=false rviz_enable:=true
+```
+
+Alternatively, pass `config_path:=/absolute/path/to/config/carla/estimator_config.yaml` to select the edited file directly. This avoids confusion between a source configuration and an older installed copy.
+
+In a second sourced terminal, replay the bag from the beginning. Replace the example bag path with the actual dataset location:
+
+```bash
+ros2 bag play /path/to/carla_bags/run01 \
+  --rate 0.5 \
+  --topics /imu/data /cam0/image_mono /clock
+```
+
+The bag already contains `/clock`; do not add another clock publisher via `--clock`. No LiDAR, recorded ground truth or simulator TF is needed as an estimator input in this mono-IMU baseline. Set simulated time on visualization consumers as needed for the installed ROS2/OpenVINS version.
+
+### What this run establishes
+
+- Camera and IMU data reach OpenVINS, and initialization succeeds with startup ZUPT.
+- Calibration must be derived for the actual optical and IMU frames, rather than copied from EuRoC or TUM-VI.
+- Read beyond transient feature warnings to identify the repeated failure condition.
+- Match the initialization policy to the recording's startup motion before changing estimator complexity.
+
+Next, save the estimated trajectory, transform the CARLA vehicle-origin reference to the IMU origin and apply a consistent world-frame alignment before measuring error. The IMU is mounted 1.5 m above the vehicle origin, so the reference translation must include `R_world_base * [0, 0, 1.5]`. Validate IMU specific-force and rotation signs, then test stereo separately. Successful initialization and an RViz path do not establish metric accuracy or long-term stability.
 
 ## From setup to dataset playback
 
@@ -95,7 +189,7 @@ This workaround changes metadata only. It does not modify the sensor messages or
 - A supported dataset gives me a clearer baseline before testing a less documented sensor setup.
 - Bag playback confirms data access. Feature tracking, initialization, trajectory stability and trajectory error need separate checks.
 
-## Next check
+## Earlier TUM VI follow up
 
 Use the official [OpenVINS TUM-VI configuration](https://github.com/rpng/open_vins/tree/master/config/tum_vi), with calibration matching the downloaded image resolution. Check `/imu0`, `/cam0/image_raw` and `/cam1/image_raw` against the bag before launching the estimator. Do not retain the TII-specific parameter edits.
 
