@@ -8,7 +8,7 @@ On 9 December 2026, I completed the source build, extracted the supplied PPP sam
 
 ## Build from source
 
-GREAT-PVT is a standalone C++ application; it does not need to be built in a ROS2 workspace. The repository used in this session is at `~/code/GREAT-PVT` on Ubuntu. The exact source commit has not yet been recorded.
+GREAT-PVT is a standalone C++ application; it does not need to be built in a ROS2 workspace. Replace `/path/to/GREAT-PVT` with your local checkout directory. The exact source commit has not yet been recorded.
 
 From the repository root, the build commands were:
 
@@ -71,7 +71,7 @@ The bundled configuration uses Windows-style backslashes. The next step is to ma
 The following preparation commands were provided at the end of the session; their execution and the existence of the generated file still need confirmation:
 
 ```bash
-cd ~/code/GREAT-PVT/sample_data/PPPFLT_2023305/PPPFLT_2023305
+cd /path/to/GREAT-PVT/sample_data/PPPFLT_2023305/PPPFLT_2023305
 
 python3 - <<'PY'
 from pathlib import Path
@@ -86,7 +86,7 @@ Path('xml/static_float_linux.xml').write_text(text)
 print('Created xml/static_float_linux.xml')
 PY
 
-find ~/code/GREAT-PVT -type f -name 'GREAT_PVT' -executable
+find /path/to/GREAT-PVT -type f -name 'GREAT_PVT' -executable
 ```
 
 Relative inputs such as `obs/harb3050.23o` are intended to resolve from the inner sample directory shown above. Keep that working directory when running the example, and verify that each configured input exists.

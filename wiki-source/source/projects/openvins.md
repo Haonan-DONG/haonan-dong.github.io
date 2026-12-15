@@ -1,5 +1,7 @@
 # OpenVINS
 
+Replace `/path/to/...` in the examples with the corresponding paths on your machine.
+
 ## Research question
 
 How do camera measurements correct IMU propagation, and how can I reproduce a reliable visual-inertial odometry baseline before extending it?
@@ -74,7 +76,7 @@ The relevant behavior is implemented in [VioManagerHelper.cpp](https://github.co
 Copy the downloaded `carla` folder into your local OpenVINS `config` directory. From the ROS2 workspace root, with Conda inactive:
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /path/to/ros/humble/setup.bash
 CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build \
   --symlink-install --packages-up-to ov_msckf
 source install/setup.bash
@@ -83,7 +85,7 @@ ros2 launch ov_msckf subscribe.launch.py \
   config:=carla max_cameras:=1 use_stereo:=false rviz_enable:=true
 ```
 
-Alternatively, pass `config_path:=/absolute/path/to/config/carla/estimator_config.yaml` to select the edited file directly. This avoids confusion between a source configuration and an older installed copy.
+Alternatively, pass `config_path:=/path/to/config/carla/estimator_config.yaml` to select the edited file directly. This avoids confusion between a source configuration and an older installed copy.
 
 In a second sourced terminal, replay the bag from the beginning. Replace the example bag path with the actual dataset location:
 
@@ -123,8 +125,8 @@ These commands use example paths. Replace the source filename with the bag actua
 Use a dedicated Python environment for conversion so its dependencies stay separate from the ROS2 environment. If Conda is active, leave it before creating this environment.
 
 ```bash
-python3 -m venv ~/venvs/bag-convert
-source ~/venvs/bag-convert/bin/activate
+python3 -m venv /path/to/bag-convert
+source /path/to/bag-convert/bin/activate
 pip install rosbags
 
 rosbags-convert --src /path/to/dataset-room1_512_16.bag \

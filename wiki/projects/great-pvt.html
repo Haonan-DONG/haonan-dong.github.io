@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
 
-
+  
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -21,17 +21,17 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Experiment Log" href="../experiments.html" />
-    <link rel="prev" title="CARLA Simulation" href="carla-simulation.html" />
+    <link rel="prev" title="CARLA Simulation" href="carla-simulation.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-
-
+          
+          
           <a href="../index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -102,6 +102,12 @@
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#next-experiment">Next experiment</a></li>
 </ul>
 </li>
@@ -181,7 +187,7 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-
+             
   <section id="gnss-positioning-with-great-pvt">
 <h1>GNSS positioning with GREAT PVT<a class="headerlink" href="#gnss-positioning-with-great-pvt" title="Link to this heading"></a></h1>
 <section id="goal-and-current-progress">
@@ -191,7 +197,7 @@
 </section>
 <section id="build-from-source">
 <h2>Build from source<a class="headerlink" href="#build-from-source" title="Link to this heading"></a></h2>
-<p>GREAT-PVT is a standalone C++ application; it does not need to be built in a ROS2 workspace. The repository used in this session is at <code class="docutils literal notranslate"><span class="pre">~/code/GREAT-PVT</span></code> on Ubuntu. The exact source commit has not yet been recorded.</p>
+<p>GREAT-PVT is a standalone C++ application; it does not need to be built in a ROS2 workspace. Replace <code class="docutils literal notranslate"><span class="pre">/path/to/GREAT-PVT</span></code> with your local checkout directory. The exact source commit has not yet been recorded.</p>
 <p>From the repository root, the build commands were:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>-S<span class="w"> </span>src<span class="w"> </span>-B<span class="w"> </span>src/build<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
 cmake<span class="w"> </span>--build<span class="w"> </span>src/build<span class="w"> </span>--config<span class="w"> </span>Release<span class="w"> </span>-j2
@@ -268,7 +274,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>src/build<span class
 <h2>Prepare Linux paths and separate outputs<a class="headerlink" href="#prepare-linux-paths-and-separate-outputs" title="Link to this heading"></a></h2>
 <p>The bundled configuration uses Windows-style backslashes. The next step is to make a local copy with forward slashes and direct output to <code class="docutils literal notranslate"><span class="pre">result_local</span></code>, preserving the supplied <code class="docutils literal notranslate"><span class="pre">result</span></code> directory and original XML.</p>
 <p>The following preparation commands were provided at the end of the session; their execution and the existence of the generated file still need confirmation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/code/GREAT-PVT/sample_data/PPPFLT_2023305/PPPFLT_2023305
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/GREAT-PVT/sample_data/PPPFLT_2023305/PPPFLT_2023305
 
 python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
 <span class="s">from pathlib import Path</span>
@@ -283,7 +289,7 @@ python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;
 <span class="s">print('Created xml/static_float_linux.xml')</span>
 <span class="s">PY</span>
 
-find<span class="w"> </span>~/code/GREAT-PVT<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'GREAT_PVT'</span><span class="w"> </span>-executable
+find<span class="w"> </span>/path/to/GREAT-PVT<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">'GREAT_PVT'</span><span class="w"> </span>-executable
 </pre></div>
 </div>
 <p>Relative inputs such as <code class="docutils literal notranslate"><span class="pre">obs/harb3050.23o</span></code> are intended to resolve from the inner sample directory shown above. Keep that working directory when running the example, and verify that each configured input exists.</p>
@@ -325,7 +331,7 @@ find<span class="w"> </span>~/code/GREAT-PVT<span class="w"> </span>-type<span c
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -336,7 +342,7 @@ find<span class="w"> </span>~/code/GREAT-PVT<span class="w"> </span>-type<span c
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>

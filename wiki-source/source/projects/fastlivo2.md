@@ -1,5 +1,7 @@
 # FAST-LIVO2
 
+Replace `/path/to/...` in the examples with the corresponding paths on your machine.
+
 ## Goal and current result
 
 My next goal after OpenVINS is to understand tightly coupled camera, LiDAR and IMU estimation through FAST-LIVO2. I am starting from an existing ROS2 port, reproducing a dataset run before making an algorithmic extension.
@@ -12,8 +14,8 @@ On 5 December 2026, I built the ROS2 Humble port and ran `Bright_Screen_wall.bag
 | --- | --- |
 | Operating system | Ubuntu 22.04.5, x86_64 |
 | ROS | ROS2 Humble |
-| Python | `/usr/bin/python3`; keep Conda inactive for ROS builds |
-| Workspace | `~/fastlivo2_ws` |
+| Python | `/path/to/python3`; keep Conda inactive for ROS builds |
+| Workspace | `/path/to/fastlivo2_ws` |
 | Estimator | [Community ROS2 port](https://github.com/Robotic-Developer-Road/FAST-LIVO2/tree/humble), branch `humble` |
 | Camera utilities | [ROS2 Vikit fork](https://github.com/Robotic-Developer-Road/rpg_vikit) |
 | LiDAR dependencies | [Livox-SDK2](https://github.com/Livox-SDK/Livox-SDK2) and [Livox ROS Driver 2](https://github.com/Livox-SDK/livox_ros_driver2) |
@@ -52,8 +54,8 @@ sudo apt install \
 Build Livox-SDK2 outside the ROS workspace, following its [installation instructions](https://github.com/Livox-SDK/Livox-SDK2#2-installation):
 
 ```bash
-mkdir -p ~/libraries
-cd ~/libraries
+mkdir -p /path/to/libraries
+cd /path/to/libraries
 git clone https://github.com/Livox-SDK/Livox-SDK2.git
 cd Livox-SDK2
 cmake -S . -B build
@@ -76,13 +78,13 @@ Add the entry only once. The existing `vikit_ros` and `fast_livo` packages use `
 
 ### Supply the Sophus include path through its target
 
-The compiler could not find `sophus/se3.hpp` even after Sophus was installed. The header existed at `/opt/ros/humble/include/sophus/se3.hpp`, and CMake found the package at `/opt/ros/humble/share/sophus/cmake`.
+The compiler could not find `sophus/se3.hpp` even after Sophus was installed. The header existed at `/path/to/ros/humble/include/sophus/se3.hpp`, and CMake found the package at `/path/to/ros/humble/share/sophus/cmake`.
 
 These checks distinguished an include-path problem from a missing installation:
 
 ```bash
 dpkg -L ros-humble-sophus | grep -E 'se3\.(hpp|h)$'
-grep -i sophus ~/fastlivo2_ws/build/vikit_common/CMakeCache.txt
+grep -i sophus /path/to/fastlivo2_ws/build/vikit_common/CMakeCache.txt
 ```
 
 The fix was to link the imported target `Sophus::Sophus`, which carries its include requirements. I applied it in three places:
@@ -104,11 +106,11 @@ set(COMMON_DEPENDENCIES OpenMP::OpenMP_CXX fmt::fmt Sophus::Sophus)
 Prepare the driver's ROS2 manifest and launch directory, then build only that package. This avoids the driver's helper script clearing the workspace build and installation directories.
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd ~/fastlivo2_ws/src/livox_ros_driver2
+source /path/to/ros/humble/setup.bash
+cd /path/to/fastlivo2_ws/src/livox_ros_driver2
 cp package_ROS2.xml package.xml
 cp -r launch_ROS2 launch
-cd ~/fastlivo2_ws
+cd /path/to/fastlivo2_ws
 
 CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build \
   --packages-select livox_ros_driver2 \
@@ -134,7 +136,7 @@ The executable check returned `fast_livo fastlivo_mapping`.
 I converted `Bright_Screen_wall.bag` with `rosbags-convert` in the separate Python conversion environment used for [OpenVINS](openvins.md):
 
 ```bash
-source ~/venvs/bag-convert/bin/activate
+source /path/to/bag-convert/bin/activate
 rosbags-convert --src Bright_Screen_wall.bag --dst Bright_Screen_wall_ros2
 deactivate
 ```
@@ -219,7 +221,7 @@ to:
 Then rebuild `fast_livo`, stop the temporary republisher and restart the launch before replaying the bag. The temporary republisher was confirmed working; a clean restart using only the edited launch file is the next confirmation step.
 
 ```bash
-cd ~/fastlivo2_ws
+cd /path/to/fastlivo2_ws
 colcon build --packages-select fast_livo
 source install/setup.bash
 ros2 launch fast_livo mapping_aviz.launch.py use_rviz:=True
@@ -228,9 +230,9 @@ ros2 launch fast_livo mapping_aviz.launch.py use_rviz:=True
 In a second sourced terminal, replace the example path with the converted bag directory:
 
 ```bash
-source /opt/ros/humble/setup.bash
-source ~/fastlivo2_ws/install/setup.bash
-ros2 bag play /absolute/path/to/Bright_Screen_wall_ros2 --rate 0.5
+source /path/to/ros/humble/setup.bash
+source /path/to/fastlivo2_ws/install/setup.bash
+ros2 bag play /path/to/Bright_Screen_wall_ros2 --rate 0.5
 ```
 
 ## Next experiment

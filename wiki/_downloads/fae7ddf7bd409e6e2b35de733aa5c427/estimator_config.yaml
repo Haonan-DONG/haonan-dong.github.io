@@ -53,11 +53,11 @@ init_dyn_bias_g: [0.0, 0.0, 0.0]
 init_dyn_bias_a: [0.0, 0.0, 0.0]
 
 record_timing_information: false
-record_timing_filepath: "/tmp/carla_ov_timing.txt"
+record_timing_filepath: "/path/to/output/carla_ov_timing.txt"
 save_total_state: false
-filepath_est: "/tmp/carla_ov_estimate.txt"
-filepath_std: "/tmp/carla_ov_estimate_std.txt"
-filepath_gt: "/tmp/carla_ov_groundtruth.txt"
+filepath_est: "/path/to/output/carla_ov_estimate.txt"
+filepath_std: "/path/to/output/carla_ov_estimate_std.txt"
+filepath_gt: "/path/to/output/carla_ov_groundtruth.txt"
 
 use_klt: true
 num_pts: 200

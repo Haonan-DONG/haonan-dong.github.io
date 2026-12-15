@@ -38,20 +38,22 @@ The converter treats acceleration as a polar vector and angular velocity as an a
 
 ## Use on the ROS2 computer
 
+Replace each `/path/to/...` placeholder with a local path. Set `/path/to/output/` in `estimator_config.yaml` to a writable directory before enabling file logging.
+
 Keep the three YAML files together. Copy this `carla` folder into your local `open_vins/config/` directory, alongside `euroc_mav`, or supply an absolute config path. Do not overwrite `euroc_mav`.
 
 After sourcing ROS2 and your compiled OpenVINS workspace:
 
 ```bash
 ros2 launch ov_msckf subscribe.launch.py \
-  config_path:=/absolute/path/to/open_vins/config/carla/estimator_config.yaml \
+  config_path:=/path/to/open_vins/config/carla/estimator_config.yaml \
   max_cameras:=1 use_stereo:=false rviz_enable:=true
 ```
 
 In another sourced terminal, play only the estimator inputs and the already-recorded clock:
 
 ```bash
-ros2 bag play /mnt/cephfs/Donghn/repo/Multi-Sensor-Fusion/datasets/carla_bags/run01 \
+ros2 bag play /path/to/carla_bags/run01 \
   --rate 0.5 \
   --topics /imu/data /cam0/image_mono /clock
 ```

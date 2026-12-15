@@ -1,5 +1,7 @@
 # CARLA Simulation
 
+Replace `/path/to/...` in the examples with the corresponding paths on your machine.
+
 ## Goal and current status
 
 Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.
@@ -84,7 +86,7 @@ I replayed `run01` with LiDAR and IMU only. The 34-second RViz2 recording starts
 
 ### Configuration and sensor geometry
 
-{download}`Download carla.yaml <../_static/code/fastlio2/carla.yaml>` and save it under `~/fastlio2_ws/src/FAST_LIO_ROS2/config/`. This copy follows the settings prepared for the run.
+{download}`Download carla.yaml <../_static/code/fastlio2/carla.yaml>` and save it under `/path/to/fastlio2_ws/src/FAST_LIO_ROS2/config/`. This copy follows the settings prepared for the run.
 
 | Input | Setting | Reason |
 | --- | --- | --- |
@@ -100,20 +102,20 @@ The IMU noise settings come from the Velodyne example. I have yet to estimate th
 I used the [FAST-LIO2 ROS 2 port](https://github.com/Ericsii/FAST_LIO_ROS2) on Ubuntu 22.04 and ROS 2 Humble. The existing FAST-LIVO2 workspace supplies the Livox message dependency. In the first terminal, launch the built package with the downloaded configuration.
 
 ```bash
-cd ~/fastlio2_ws
-source /opt/ros/humble/setup.bash
-source ~/fastlivo2_ws/install/setup.bash
+cd /path/to/fastlio2_ws
+source /path/to/ros/humble/setup.bash
+source /path/to/fastlivo2_ws/install/setup.bash
 source install/setup.bash
 ros2 launch fast_lio mapping.launch.py \
-  config_path:="$HOME/fastlio2_ws/src/FAST_LIO_ROS2/config" \
+  config_path:="/path/to/fastlio2_ws/src/FAST_LIO_ROS2/config" \
   config_file:=carla.yaml use_sim_time:=true rviz:=true
 ```
 
 In a second terminal, set the path to the bag directory and replay the recorded clock along with the two sensor streams. The bag already contains `/clock`.
 
 ```bash
-source /opt/ros/humble/setup.bash
-BAG=/mnt/cephfs/Donghn/repo/Multi-Sensor-Fusion/datasets/carla_bags/run01
+source /path/to/ros/humble/setup.bash
+BAG=/path/to/carla_bags/run01
 ros2 bag play "$BAG" --rate 0.5 --topics /lidar/points /imu/data /clock
 ```
 

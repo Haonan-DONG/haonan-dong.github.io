@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
 
-
+  
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -21,17 +21,17 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Isaac Sim / Nova Carter Research Roadmap" href="isaac-sim.html" />
-    <link rel="prev" title="OpenVINS" href="openvins.html" />
+    <link rel="prev" title="OpenVINS" href="openvins.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-
-
+          
+          
           <a href="../index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -102,6 +102,12 @@
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#next-experiment">Next experiment</a></li>
 </ul>
 </li>
@@ -181,9 +187,10 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-
+             
   <section id="fast-livo2">
 <h1>FAST-LIVO2<a class="headerlink" href="#fast-livo2" title="Link to this heading"></a></h1>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">/path/to/...</span></code> in the examples with the corresponding paths on your machine.</p>
 <section id="goal-and-current-result">
 <h2>Goal and current result<a class="headerlink" href="#goal-and-current-result" title="Link to this heading"></a></h2>
 <p>My next goal after OpenVINS is to understand tightly coupled camera, LiDAR and IMU estimation through FAST-LIVO2. I am starting from an existing ROS2 port, reproducing a dataset run before making an algorithmic extension.</p>
@@ -205,10 +212,10 @@
 <td><p>ROS2 Humble</p></td>
 </tr>
 <tr class="row-even"><td><p>Python</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code>; keep Conda inactive for ROS builds</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/path/to/python3</span></code>; keep Conda inactive for ROS builds</p></td>
 </tr>
 <tr class="row-odd"><td><p>Workspace</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/fastlivo2_ws</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/path/to/fastlivo2_ws</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Estimator</p></td>
 <td><p><a class="reference external" href="https://github.com/Robotic-Developer-Road/FAST-LIVO2/tree/humble">Community ROS2 port</a>, branch <code class="docutils literal notranslate"><span class="pre">humble</span></code></p></td>
@@ -251,8 +258,8 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 </pre></div>
 </div>
 <p>Build Livox-SDK2 outside the ROS workspace, following its <a class="reference external" href="https://github.com/Livox-SDK/Livox-SDK2#2-installation">installation instructions</a>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/libraries
-<span class="nb">cd</span><span class="w"> </span>~/libraries
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/path/to/libraries
+<span class="nb">cd</span><span class="w"> </span>/path/to/libraries
 git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Livox-SDK/Livox-SDK2.git
 <span class="nb">cd</span><span class="w"> </span>Livox-SDK2
 cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
@@ -274,10 +281,10 @@ sudo<span class="w"> </span>ldconfig
 </section>
 <section id="supply-the-sophus-include-path-through-its-target">
 <h3>Supply the Sophus include path through its target<a class="headerlink" href="#supply-the-sophus-include-path-through-its-target" title="Link to this heading"></a></h3>
-<p>The compiler could not find <code class="docutils literal notranslate"><span class="pre">sophus/se3.hpp</span></code> even after Sophus was installed. The header existed at <code class="docutils literal notranslate"><span class="pre">/opt/ros/humble/include/sophus/se3.hpp</span></code>, and CMake found the package at <code class="docutils literal notranslate"><span class="pre">/opt/ros/humble/share/sophus/cmake</span></code>.</p>
+<p>The compiler could not find <code class="docutils literal notranslate"><span class="pre">sophus/se3.hpp</span></code> even after Sophus was installed. The header existed at <code class="docutils literal notranslate"><span class="pre">/path/to/ros/humble/include/sophus/se3.hpp</span></code>, and CMake found the package at <code class="docutils literal notranslate"><span class="pre">/path/to/ros/humble/share/sophus/cmake</span></code>.</p>
 <p>These checks distinguished an include-path problem from a missing installation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dpkg<span class="w"> </span>-L<span class="w"> </span>ros-humble-sophus<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'se3\.(hpp|h)$'</span>
-grep<span class="w"> </span>-i<span class="w"> </span>sophus<span class="w"> </span>~/fastlivo2_ws/build/vikit_common/CMakeCache.txt
+grep<span class="w"> </span>-i<span class="w"> </span>sophus<span class="w"> </span>/path/to/fastlivo2_ws/build/vikit_common/CMakeCache.txt
 </pre></div>
 </div>
 <p>The fix was to link the imported target <code class="docutils literal notranslate"><span class="pre">Sophus::Sophus</span></code>, which carries its include requirements. I applied it in three places:</p>
@@ -307,11 +314,11 @@ grep<span class="w"> </span>-i<span class="w"> </span>sophus<span class="w"> </s
 <section id="build-packages-in-order">
 <h3>Build packages in order<a class="headerlink" href="#build-packages-in-order" title="Link to this heading"></a></h3>
 <p>Prepare the driver’s ROS2 manifest and launch directory, then build only that package. This avoids the driver’s helper script clearing the workspace build and installation directories.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
-<span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws/src/livox_ros_driver2
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/path/to/ros/humble/setup.bash
+<span class="nb">cd</span><span class="w"> </span>/path/to/fastlivo2_ws/src/livox_ros_driver2
 cp<span class="w"> </span>package_ROS2.xml<span class="w"> </span>package.xml
 cp<span class="w"> </span>-r<span class="w"> </span>launch_ROS2<span class="w"> </span>launch
-<span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws
+<span class="nb">cd</span><span class="w"> </span>/path/to/fastlivo2_ws
 
 <span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>colcon<span class="w"> </span>build<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--packages-select<span class="w"> </span>livox_ros_driver2<span class="w"> </span><span class="se">\</span>
@@ -336,7 +343,7 @@ ros2<span class="w"> </span>pkg<span class="w"> </span>executables<span class="w
 <section id="prepare-the-dataset">
 <h2>Prepare the dataset<a class="headerlink" href="#prepare-the-dataset" title="Link to this heading"></a></h2>
 <p>I converted <code class="docutils literal notranslate"><span class="pre">Bright_Screen_wall.bag</span></code> with <code class="docutils literal notranslate"><span class="pre">rosbags-convert</span></code> in the separate Python conversion environment used for <a class="reference internal" href="openvins.html"><span class="std std-doc">OpenVINS</span></a>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/venvs/bag-convert/bin/activate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/path/to/bag-convert/bin/activate
 rosbags-convert<span class="w"> </span>--src<span class="w"> </span>Bright_Screen_wall.bag<span class="w"> </span>--dst<span class="w"> </span>Bright_Screen_wall_ros2
 deactivate
 </pre></div>
@@ -422,16 +429,16 @@ ros2<span class="w"> </span>bag<span class="w"> </span>info<span class="w"> </sp
 </pre></div>
 </div>
 <p>Then rebuild <code class="docutils literal notranslate"><span class="pre">fast_livo</span></code>, stop the temporary republisher and restart the launch before replaying the bag. The temporary republisher was confirmed working; a clean restart using only the edited launch file is the next confirmation step.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/fastlivo2_ws
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/fastlivo2_ws
 colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>fast_livo
 <span class="nb">source</span><span class="w"> </span>install/setup.bash
 ros2<span class="w"> </span>launch<span class="w"> </span>fast_livo<span class="w"> </span>mapping_aviz.launch.py<span class="w"> </span>use_rviz:<span class="o">=</span>True
 </pre></div>
 </div>
 <p>In a second sourced terminal, replace the example path with the converted bag directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
-<span class="nb">source</span><span class="w"> </span>~/fastlivo2_ws/install/setup.bash
-ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>/absolute/path/to/Bright_Screen_wall_ros2<span class="w"> </span>--rate<span class="w"> </span><span class="m">0</span>.5
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/path/to/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>/path/to/fastlivo2_ws/install/setup.bash
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span>/path/to/Bright_Screen_wall_ros2<span class="w"> </span>--rate<span class="w"> </span><span class="m">0</span>.5
 </pre></div>
 </div>
 </section>
@@ -468,7 +475,7 @@ ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </sp
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -479,7 +486,7 @@ ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </sp
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>
