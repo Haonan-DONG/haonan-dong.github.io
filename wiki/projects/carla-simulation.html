@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
 
-
+  
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -21,17 +21,17 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="GNSS positioning with GREAT PVT" href="great-pvt.html" />
-    <link rel="prev" title="Isaac Sim / Nova Carter Research Roadmap" href="isaac-sim.html" />
+    <link rel="prev" title="Isaac Sim / Nova Carter Research Roadmap" href="isaac-sim.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-
-
+          
+          
           <a href="../index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -102,6 +102,12 @@
 <li class="toctree-l2"><a class="reference internal" href="#lidar-timing-limitations">LiDAR timing limitations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#next-experiment">Next experiment</a></li>
 </ul>
 </li>
@@ -181,17 +187,17 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-
+             
   <section id="carla-simulation">
 <h1>CARLA Simulation<a class="headerlink" href="#carla-simulation" title="Link to this heading"></a></h1>
 <section id="goal-and-current-status">
 <h2>Goal and current status<a class="headerlink" href="#goal-and-current-status" title="Link to this heading"></a></h2>
 <p>Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.</p>
-<p>As of 13 December 2026, camera, LiDAR, IMU and ground-truth export are working, and the first 30-second dataset has been converted to a ROS2 SQLite bag and inspected. OpenVINS mono-IMU initialization and a qualitative RViz run succeeded. Acquisition is now working after the earlier RGB camera failure, although the cause of the earlier Vulkan allocation error was not established. Trajectory accuracy and CARLA LiDAR-based SLAM remain to be evaluated.</p>
+<p>On 15 December 2026 I completed a second run on the same 30-second CARLA dataset. OpenVINS used one camera and the IMU. FAST-LIO2 used the 32-channel LiDAR and the same IMU. Both runs produced output in RViz2. See the <a class="reference internal" href="#carla-fastlio2-run"><span class="std std-ref">FAST-LIO2 recording and configuration</span></a> or the <a class="reference internal" href="openvins.html#carla-openvins-run"><span class="std std-ref">OpenVINS recording</span></a>. Trajectory accuracy remains unmeasured.</p>
 </section>
 <section id="platform-architecture">
 <h2>Platform architecture<a class="headerlink" href="#platform-architecture" title="Link to this heading"></a></h2>
-<p>The implemented path is: headless CARLA 1.0 on the RTX 4090 server → synchronized portable raw files → transfer to the ROS2 computer → SQLite ROS2 bag → OpenVINS. The exporter needs no ROS installation on the simulation server; conversion uses ROS2 Python messages on the ROS2 host.</p>
+<p>The implemented path is: headless CARLA 1.0 on the RTX 4090 server → synchronized portable raw files → transfer to the ROS2 computer → SQLite ROS2 bag → OpenVINS or FAST-LIO2. The exporter needs no ROS installation on the simulation server; conversion uses ROS2 Python messages on the ROS2 host.</p>
 <p>Keep sensor interfaces, coordinate transforms, raw GNSS simulation and evaluation independent of the simulator so other platforms and real datasets can reuse them. Radar and GNSS are future additions to this captured camera-LiDAR-IMU dataset.</p>
 </section>
 <section id="phase-1-basic-simulation">
@@ -270,7 +276,7 @@
 </section>
 <section id="lidar-timing-limitations">
 <h2>LiDAR timing limitations<a class="headerlink" href="#lidar-timing-limitations" title="Link to this heading"></a></h2>
-<p>Each cloud point includes <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">intensity</span></code>, <code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code> and <code class="docutils literal notranslate"><span class="pre">timestamp</span></code>. Rings are inferred from CARLA per-channel point counts. Relative times are quantized to 5 ms packet timestamps, and each assembled scan combines packet-local coordinates from different vehicle poses. These are approximate timings rather than physical laser firing times. Inspect the stored fields and validate deskewing before running FAST-LIO2 or FAST-LIVO2; this bag is not yet a hardware-equivalent LiDAR benchmark.</p>
+<p>Each cloud point includes <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">intensity</span></code>, <code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code> and <code class="docutils literal notranslate"><span class="pre">timestamp</span></code>. Rings are inferred from CARLA per-channel point counts. Relative times are quantized to 5 ms packet timestamps, and each assembled scan combines packet-local coordinates from different vehicle poses. These are approximate timings rather than physical laser firing times. Verify deskewing before drawing conclusions about accuracy from either LiDAR estimator, as this bag is not yet a hardware-equivalent LiDAR benchmark.</p>
 </section>
 <section id="phase-2-dataset-and-gnss-simulation">
 <h2>Phase 2 — Dataset and GNSS simulation<a class="headerlink" href="#phase-2-dataset-and-gnss-simulation" title="Link to this heading"></a></h2>
@@ -279,7 +285,66 @@
 <section id="phase-3-algorithm-benchmarking">
 <h2>Phase 3 — Algorithm benchmarking<a class="headerlink" href="#phase-3-algorithm-benchmarking" title="Link to this heading"></a></h2>
 <p>The first algorithm run used OpenVINS because its ROS2 environment was already available. Mono-IMU initialization succeeded after enabling zero-velocity updates at startup. The <a class="reference internal" href="openvins.html#carla-openvins-run"><span class="std std-ref">OpenVINS project</span></a> contains the calibration files, launch recipe, initialization diagnosis and recording.</p>
-<p>Next validate stereo operation and LiDAR timing before adding FAST-LIO2 and FAST-LIVO2. GNSS-visual-inertial approaches such as GVINS and later GLIO integration need their exact observation interfaces checked. Evaluate relative drift, absolute georeferencing, mapping accuracy, robustness and computational cost using consistent alignment rules. The recorded OpenVINS run establishes integration, not quantitative SLAM accuracy.</p>
+</section>
+<section id="carla-fast-lio2-on-15-december-2026">
+<span id="carla-fastlio2-run"></span><h2>CARLA + FAST-LIO2 on 15 December 2026<a class="headerlink" href="#carla-fast-lio2-on-15-december-2026" title="Link to this heading"></a></h2>
+<section id="recording-and-observed-result">
+<h3>Recording and observed result<a class="headerlink" href="#recording-and-observed-result" title="Link to this heading"></a></h3>
+<p>I replayed <code class="docutils literal notranslate"><span class="pre">run01</span></code> with LiDAR and IMU only. The 34-second RViz2 recording starts with individual scan rings. Around 17 seconds, the accumulated points outline the road and nearby buildings. By 28 seconds, the overhead view shows the mapped street. RViz2 reports OK in the sampled frames with <code class="docutils literal notranslate"><span class="pre">camera_init</span></code> as the fixed frame. I still need to compare the estimated trajectory with ground truth to measure drift.</p>
+<video controls preload="metadata" playsinline style="width:100%;max-width:1100px" aria-label="FAST-LIO2 mapping CARLA run01 in RViz2, 15 December 2026">
+  <source src="/media/videos/fastlio2-carla-2026-12-15.mp4" type="video/mp4">
+  <a href="/media/videos/fastlio2-carla-2026-12-15.mp4">Download the FAST-LIO2 CARLA recording</a>
+</video></section>
+<section id="configuration-and-sensor-geometry">
+<h3>Configuration and sensor geometry<a class="headerlink" href="#configuration-and-sensor-geometry" title="Link to this heading"></a></h3>
+<p><a class="reference download internal" download="" href="../_downloads/de6193a2a32d1bd4fe881e31bd3d7a2d/carla.yaml"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">carla.yaml</span></code></a> and save it under <code class="docutils literal notranslate"><span class="pre">~/fastlio2_ws/src/FAST_LIO_ROS2/config/</span></code>. This copy follows the settings prepared for the run.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Setting</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LiDAR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/lidar/points</span></code>, 32 channels at 10 Hz</p></td>
+<td><p>The Velodyne reader accepts the exported <code class="docutils literal notranslate"><span class="pre">ring</span></code> (uint16) and <code class="docutils literal notranslate"><span class="pre">time</span></code> (float32) fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Point time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timestamp_unit:</span> <span class="pre">0</span></code></p></td>
+<td><p>Each point carries its packet time in seconds relative to scan start. Packet spacing is 5 ms.</p></td>
+</tr>
+<tr class="row-even"><td><p>IMU</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/imu/data</span></code>, 200 Hz</p></td>
+<td><p>Both sensors share the simulation clock. The configured offset is zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LiDAR pose in IMU frame</p></td>
+<td><p>Identity rotation, translation [0, 0, 1] m</p></td>
+<td><p>The LiDAR sits 1 m above the IMU. Online extrinsic estimation is disabled.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The IMU noise settings come from the Velodyne example. I have yet to estimate them for CARLA. The configuration disables automatic PCD export.</p>
+</section>
+<section id="reproduce-the-run">
+<h3>Reproduce the run<a class="headerlink" href="#reproduce-the-run" title="Link to this heading"></a></h3>
+<p>I used the <a class="reference external" href="https://github.com/Ericsii/FAST_LIO_ROS2">FAST-LIO2 ROS 2 port</a> on Ubuntu 22.04 and ROS 2 Humble. The existing FAST-LIVO2 workspace supplies the Livox message dependency. In the first terminal, launch the built package with the downloaded configuration.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/fastlio2_ws
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/fastlivo2_ws/install/setup.bash
+<span class="nb">source</span><span class="w"> </span>install/setup.bash
+ros2<span class="w"> </span>launch<span class="w"> </span>fast_lio<span class="w"> </span>mapping.launch.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>config_path:<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/fastlio2_ws/src/FAST_LIO_ROS2/config"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>config_file:<span class="o">=</span>carla.yaml<span class="w"> </span>use_sim_time:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>In a second terminal, set the path to the bag directory and replay the recorded clock along with the two sensor streams. The bag already contains <code class="docutils literal notranslate"><span class="pre">/clock</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nv">BAG</span><span class="o">=</span>/mnt/cephfs/Donghn/repo/Multi-Sensor-Fusion/datasets/carla_bags/run01
+ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </span><span class="s2">"</span><span class="nv">$BAG</span><span class="s2">"</span><span class="w"> </span>--rate<span class="w"> </span><span class="m">0</span>.5<span class="w"> </span>--topics<span class="w"> </span>/lidar/points<span class="w"> </span>/imu/data<span class="w"> </span>/clock
+</pre></div>
+</div>
+</section>
 </section>
 <section id="next-experiment">
 <h2>Next experiment<a class="headerlink" href="#next-experiment" title="Link to this heading"></a></h2>
@@ -305,7 +370,7 @@
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -316,7 +381,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>

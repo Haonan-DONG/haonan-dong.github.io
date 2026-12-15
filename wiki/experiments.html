@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0d7aab8d" />
 
-
+  
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
@@ -21,17 +21,17 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Daily Research Log — 2026-12-06" href="logs/2026-12-06.html" />
-    <link rel="prev" title="GNSS positioning with GREAT PVT" href="projects/great-pvt.html" />
+    <link rel="prev" title="GNSS positioning with GREAT PVT" href="projects/great-pvt.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-
-
+          
+          
           <a href="index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -102,6 +102,12 @@
 <li class="toctree-l2"><a class="reference internal" href="projects/carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="projects/carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects/carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="projects/carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="projects/carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="projects/carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="projects/carla-simulation.html#next-experiment">Next experiment</a></li>
 </ul>
 </li>
@@ -181,7 +187,7 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-
+             
   <section id="experiment-log">
 <h1>Experiment Log<a class="headerlink" href="#experiment-log" title="Link to this heading"></a></h1>
 <table class="docutils align-default">
@@ -224,6 +230,12 @@
 <td><p>CARLA run01; mono-IMU, fixed geometry, startup ZUPT</p></td>
 <td><p>Initialization succeeded after enabling <code class="docutils literal notranslate"><span class="pre">try_zupt</span></code> and <code class="docutils literal notranslate"><span class="pre">zupt_only_at_beginning</span></code>. Recording shows tracked features, sparse points and a VIO path. Stereo and quantitative accuracy remain pending.</p></td>
 </tr>
+<tr class="row-odd"><td><p>2026-12-15</p></td>
+<td><p>Can FAST-LIO2 map the same CARLA route?</p></td>
+<td><p>ROS 2 port, commit unrecorded</p></td>
+<td><p>run01, 32-channel LiDAR and IMU</p></td>
+<td><p><a class="reference internal" href="projects/carla-simulation.html#carla-fastlio2-run"><span class="std std-ref">RViz2 recording and configuration</span></a>. Street geometry is visible. Drift and deskewing remain unverified.</p></td>
+</tr>
 </tbody>
 </table>
 <p>See <a class="reference internal" href="projects/carla-simulation.html"><span class="std std-doc">CARLA Simulation</span></a> for dataset preparation and <a class="reference internal" href="projects/openvins.html#carla-openvins-run"><span class="std std-ref">OpenVINS</span></a> for the calibration, initialization fix and recording.</p>
@@ -258,7 +270,7 @@
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -269,7 +281,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>

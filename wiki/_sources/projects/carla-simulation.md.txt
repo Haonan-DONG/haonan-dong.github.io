@@ -4,11 +4,11 @@
 
 Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.
 
-As of 13 December 2026, camera, LiDAR, IMU and ground-truth export are working, and the first 30-second dataset has been converted to a ROS2 SQLite bag and inspected. OpenVINS mono-IMU initialization and a qualitative RViz run succeeded. Acquisition is now working after the earlier RGB camera failure, although the cause of the earlier Vulkan allocation error was not established. Trajectory accuracy and CARLA LiDAR-based SLAM remain to be evaluated.
+On 15 December 2026 I completed a second run on the same 30-second CARLA dataset. OpenVINS used one camera and the IMU. FAST-LIO2 used the 32-channel LiDAR and the same IMU. Both runs produced output in RViz2. See the {ref}`FAST-LIO2 recording and configuration <carla-fastlio2-run>` or the {ref}`OpenVINS recording <carla-openvins-run>`. Trajectory accuracy remains unmeasured.
 
 ## Platform architecture
 
-The implemented path is: headless CARLA 1.0 on the RTX 4090 server → synchronized portable raw files → transfer to the ROS2 computer → SQLite ROS2 bag → OpenVINS. The exporter needs no ROS installation on the simulation server; conversion uses ROS2 Python messages on the ROS2 host.
+The implemented path is: headless CARLA 1.0 on the RTX 4090 server → synchronized portable raw files → transfer to the ROS2 computer → SQLite ROS2 bag → OpenVINS or FAST-LIO2. The exporter needs no ROS installation on the simulation server; conversion uses ROS2 Python messages on the ROS2 host.
 
 Keep sensor interfaces, coordinate transforms, raw GNSS simulation and evaluation independent of the simulator so other platforms and real datasets can reuse them. Radar and GNSS are future additions to this captured camera-LiDAR-IMU dataset.
 
@@ -58,7 +58,7 @@ Both cameras use 640 × 480 pixels, a 90-degree horizontal field of view, pinhol
 
 ## LiDAR timing limitations
 
-Each cloud point includes `x`, `y`, `z`, `intensity`, `ring`, `time` and `timestamp`. Rings are inferred from CARLA per-channel point counts. Relative times are quantized to 5 ms packet timestamps, and each assembled scan combines packet-local coordinates from different vehicle poses. These are approximate timings rather than physical laser firing times. Inspect the stored fields and validate deskewing before running FAST-LIO2 or FAST-LIVO2; this bag is not yet a hardware-equivalent LiDAR benchmark.
+Each cloud point includes `x`, `y`, `z`, `intensity`, `ring`, `time` and `timestamp`. Rings are inferred from CARLA per-channel point counts. Relative times are quantized to 5 ms packet timestamps, and each assembled scan combines packet-local coordinates from different vehicle poses. These are approximate timings rather than physical laser firing times. Verify deskewing before drawing conclusions about accuracy from either LiDAR estimator, as this bag is not yet a hardware-equivalent LiDAR benchmark.
 
 ## Phase 2 — Dataset and GNSS simulation
 
@@ -68,7 +68,54 @@ Use synchronous stepping and record timestamps, sensor extrinsics, coordinate co
 
 The first algorithm run used OpenVINS because its ROS2 environment was already available. Mono-IMU initialization succeeded after enabling zero-velocity updates at startup. The {ref}`OpenVINS project <carla-openvins-run>` contains the calibration files, launch recipe, initialization diagnosis and recording.
 
-Next validate stereo operation and LiDAR timing before adding FAST-LIO2 and FAST-LIVO2. GNSS-visual-inertial approaches such as GVINS and later GLIO integration need their exact observation interfaces checked. Evaluate relative drift, absolute georeferencing, mapping accuracy, robustness and computational cost using consistent alignment rules. The recorded OpenVINS run establishes integration, not quantitative SLAM accuracy.
+(carla-fastlio2-run)=
+## CARLA + FAST-LIO2 on 15 December 2026
+
+### Recording and observed result
+
+I replayed `run01` with LiDAR and IMU only. The 34-second RViz2 recording starts with individual scan rings. Around 17 seconds, the accumulated points outline the road and nearby buildings. By 28 seconds, the overhead view shows the mapped street. RViz2 reports OK in the sampled frames with `camera_init` as the fixed frame. I still need to compare the estimated trajectory with ground truth to measure drift.
+
+```{raw} html
+<video controls preload="metadata" playsinline style="width:100%;max-width:1100px" aria-label="FAST-LIO2 mapping CARLA run01 in RViz2, 15 December 2026">
+  <source src="/media/videos/fastlio2-carla-2026-12-15.mp4" type="video/mp4">
+  <a href="/media/videos/fastlio2-carla-2026-12-15.mp4">Download the FAST-LIO2 CARLA recording</a>
+</video>
+```
+
+### Configuration and sensor geometry
+
+{download}`Download carla.yaml <../_static/code/fastlio2/carla.yaml>` and save it under `~/fastlio2_ws/src/FAST_LIO_ROS2/config/`. This copy follows the settings prepared for the run.
+
+| Input | Setting | Reason |
+| --- | --- | --- |
+| LiDAR | `/lidar/points`, 32 channels at 10 Hz | The Velodyne reader accepts the exported `ring` (uint16) and `time` (float32) fields. |
+| Point time | `timestamp_unit: 0` | Each point carries its packet time in seconds relative to scan start. Packet spacing is 5 ms. |
+| IMU | `/imu/data`, 200 Hz | Both sensors share the simulation clock. The configured offset is zero. |
+| LiDAR pose in IMU frame | Identity rotation, translation [0, 0, 1] m | The LiDAR sits 1 m above the IMU. Online extrinsic estimation is disabled. |
+
+The IMU noise settings come from the Velodyne example. I have yet to estimate them for CARLA. The configuration disables automatic PCD export.
+
+### Reproduce the run
+
+I used the [FAST-LIO2 ROS 2 port](https://github.com/Ericsii/FAST_LIO_ROS2) on Ubuntu 22.04 and ROS 2 Humble. The existing FAST-LIVO2 workspace supplies the Livox message dependency. In the first terminal, launch the built package with the downloaded configuration.
+
+```bash
+cd ~/fastlio2_ws
+source /opt/ros/humble/setup.bash
+source ~/fastlivo2_ws/install/setup.bash
+source install/setup.bash
+ros2 launch fast_lio mapping.launch.py \
+  config_path:="$HOME/fastlio2_ws/src/FAST_LIO_ROS2/config" \
+  config_file:=carla.yaml use_sim_time:=true rviz:=true
+```
+
+In a second terminal, set the path to the bag directory and replay the recorded clock along with the two sensor streams. The bag already contains `/clock`.
+
+```bash
+source /opt/ros/humble/setup.bash
+BAG=/mnt/cephfs/Donghn/repo/Multi-Sensor-Fusion/datasets/carla_bags/run01
+ros2 bag play "$BAG" --rate 0.5 --topics /lidar/points /imu/data /clock
+```
 
 ## Next experiment
 

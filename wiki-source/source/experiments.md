@@ -7,6 +7,7 @@
 | 2026-12-09 | Can I establish a GNSS PPP baseline with GREAT-PVT? | Not recorded | PPPFLT_2023305; static dual-frequency float XML; HARB and GODN | Source build passed. Located nested sample files and reviewed the matching configuration. Linux path and separate-output preparation supplied; first PPP run pending. |
 | 2026-12-13 | Can I export synchronized CARLA sensors for ROS2 algorithms? | Exporter and converter supplied in the session; commit not recorded | CARLA run01; approximately 30 seconds; stereo/LiDAR 10 Hz and IMU/GT 200 Hz | SQLite bag inspected: 32,101 messages. Frame mapping and mount geometry reviewed. Timing regularity and LiDAR deskewing remain to be validated. |
 | 2026-12-13 | Can OpenVINS initialize on the CARLA bag? | Not recorded | CARLA run01; mono-IMU, fixed geometry, startup ZUPT | Initialization succeeded after enabling `try_zupt` and `zupt_only_at_beginning`. Recording shows tracked features, sparse points and a VIO path. Stereo and quantitative accuracy remain pending. |
+| 2026-12-15 | Can FAST-LIO2 map the same CARLA route? | ROS 2 port, commit unrecorded | run01, 32-channel LiDAR and IMU | {ref}`RViz2 recording and configuration <carla-fastlio2-run>`. Street geometry is visible. Drift and deskewing remain unverified. |
 
 See [CARLA Simulation](projects/carla-simulation.md) for dataset preparation and {ref}`OpenVINS <carla-openvins-run>` for the calibration, initialization fix and recording.
 
