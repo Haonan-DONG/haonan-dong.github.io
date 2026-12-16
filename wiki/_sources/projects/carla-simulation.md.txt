@@ -6,6 +6,8 @@ Replace `/path/to/...` in the examples with the corresponding paths on your mach
 
 Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.
 
+**Latest run** · {ref}`Route 3 around the plaza <carla-plaza-run>` documents the 86.5-second CARLA recording and FAST-LIO2 replay, with an RViz2 snapshot and sensor counts.
+
 On 15 December 2026 I completed a second run on the same 30-second CARLA dataset. OpenVINS used one camera and the IMU. FAST-LIO2 used the 32-channel LiDAR and the same IMU. Both runs produced output in RViz2. See the {ref}`FAST-LIO2 recording and configuration <carla-fastlio2-run>` or the {ref}`OpenVINS recording <carla-openvins-run>`. Trajectory accuracy remains unmeasured.
 
 ## Platform architecture
@@ -118,6 +120,39 @@ source /path/to/ros/humble/setup.bash
 BAG=/path/to/carla_bags/run01
 ros2 bag play "$BAG" --rate 0.5 --topics /lidar/points /imu/data /clock
 ```
+
+(carla-plaza-run)=
+## Route 3 around the plaza · 16 December 2026
+
+I recorded a full circuit of the plaza in CARLA, converted the synchronized data to a ROS 2 bag and completed a FAST-LIO2 replay. The planned route was **782.86 m** long. The simulated vehicle stopped near its starting pose after **86.5 s** of simulation time.
+
+```{figure} ../images/run02-plaza-rviz.png
+:alt: RViz2 in the camera_init frame showing a green path through two bends and colored LiDAR returns around the upper bend.
+:width: 100%
+
+FAST-LIO2 on `run02_plaza`. The green line shows the estimated path in the current RViz2 view. Colored points show LiDAR returns around the bend. The screenshot captures part of the drive.
+```
+
+### How I recorded the circuit
+
+1. **Choose the route.** I ran CARLA offscreen in synchronous mode and previewed candidate circuits along connected driving lanes. I selected Route 3 from the 300–1,000 m search range with seed 42. The route number depends on the loaded map and planning settings.
+2. **Drive and stop.** I held the vehicle still for 3 s, then followed the lane waypoints. The controller targeted 40 km/h on straights, slowed for bends and braked near the starting pose. I kept the original LiDAR returns throughout the drive.
+3. **Record and convert.** I used a 5 ms simulation step and grouped 20 LiDAR packets into each scan. I converted the full recording, including both cameras and ground truth, to a ROS 2 SQLite bag.
+4. **Replay for mapping.** I used the {ref}`FAST-LIO2 configuration from run01 <carla-fastlio2-run>` and replayed `/lidar/points`, `/imu/data` and the recorded `/clock`. Camera images and ground truth remained available for separate experiments.
+
+### Capture summary
+
+| Stream | Samples | Rate |
+| --- | ---: | ---: |
+| IMU | 17,300 | 200 Hz |
+| Vehicle ground truth | 17,300 | 200 Hz |
+| LiDAR packets | 17,300 | 200 Hz |
+| Assembled LiDAR scans | 865 | 10 Hz |
+| Left and right cameras | 865 per camera | 10 Hz each |
+
+The minimum, median and maximum IMU intervals all rounded to 5.000 ms. Recording took 161.41 s of wall time.
+
+**Where did the vehicle stop?** The simulator reported a start-to-finish separation of **0.290 m** and a heading change of **0.189°**. Both values describe the vehicle's actual return in CARLA. FAST-LIO2 drift and loop closure have yet to be assessed.
 
 ## Next experiment
 
