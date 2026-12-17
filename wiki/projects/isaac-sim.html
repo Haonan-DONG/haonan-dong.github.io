@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
 
-
+  
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -20,18 +20,18 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="CARLA Simulation" href="carla-simulation.html" />
-    <link rel="prev" title="FAST-LIVO2" href="fastlivo2.html" />
+    <link rel="next" title="GNSS positioning with GREAT PVT" href="great-pvt.html" />
+    <link rel="prev" title="CARLA Simulation" href="carla-simulation.html" /> 
 </head>
 
-<body class="wy-body-for-nav">
+<body class="wy-body-for-nav"> 
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search"  style="background: #0e7490" >
 
-
-
+          
+          
           <a href="../index.html" class="icon icon-home">
             Haonan Dong | Multisensor Fusion
           </a>
@@ -45,41 +45,47 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Projects</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="openvins.html">OpenVINS</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#research-question">Research question</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#current-progress">Current progress</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#carla-mono-imu-run-on-13-december-2026">CARLA mono IMU run on 13 December 2026</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="openvins.html#recording-and-observed-result">Recording and observed result</a></li>
-<li class="toctree-l3"><a class="reference internal" href="openvins.html#calibration-files-and-coordinate-conventions">Calibration files and coordinate conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="openvins.html#diagnose-the-failed-initialization">Diagnose the failed initialization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="openvins.html#rebuild-and-replay">Rebuild and replay</a></li>
-<li class="toctree-l3"><a class="reference internal" href="openvins.html#what-this-run-establishes">What this run establishes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="carla-simulation.html">CARLA Simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#fast-lio2-source-walkthrough-17-december-2026">FAST-LIO2 source walkthrough · 17 December 2026</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#todo-list">TODO list</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#platform-architecture">Platform architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-1-basic-simulation">Phase 1 — Basic simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#first-synchronized-dataset">First synchronized dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#sensor-mounting-and-camera-model">Sensor mounting and camera model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#openvins-on-run01-13-december-2026">OpenVINS on run01 · 13 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#calibration-files-and-coordinate-conventions">Calibration files and coordinate conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#diagnose-the-failed-initialization">Diagnose the failed initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#rebuild-and-replay">Rebuild and replay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#what-this-run-establishes">What this run establishes</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#reproduce-the-conversion">Reproduce the conversion</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#what-i-learned">What I learned</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#earlier-tum-vi-follow-up">Earlier TUM VI follow up</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#reading">Reading</a></li>
-<li class="toctree-l2"><a class="reference internal" href="openvins.html#equation-and-code-study">Equation and code study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#id1">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="fastlivo2.html">FAST-LIVO2</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#goal-and-current-result">Goal and current result</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#environment-and-source">Environment and source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#workspace-and-dependencies">Workspace and dependencies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#build-fixes">Build fixes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#declare-the-vikit-build-type">Declare the Vikit build type</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#supply-the-sophus-include-path-through-its-target">Supply the Sophus include path through its target</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fastlivo2.html#build-packages-in-order">Build packages in order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#route-3-around-the-plaza-16-december-2026">Route 3 around the plaza · 16 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#how-i-recorded-the-circuit">How I recorded the circuit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#capture-summary">Capture summary</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#prepare-the-dataset">Prepare the dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#diagnose-the-missing-reconstruction">Diagnose the missing reconstruction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#keep-the-camera-remapping-in-the-launch-file">Keep the camera remapping in the launch file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#next-experiment">Next experiment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fastlivo2.html#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#further-sensor-checks">Further sensor checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#openvins-background-tii-and-tum-vi">OpenVINS background · TII and TUM-VI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#earlier-tum-vi-follow-up">Earlier TUM VI follow up</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#reading">Reading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="carla-simulation.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Isaac Sim / Nova Carter Research Roadmap</a><ul>
@@ -91,18 +97,6 @@
 <li class="toctree-l2"><a class="reference internal" href="#phase-3-ai-scene-editing-agent">Phase 3 — AI Scene Editing Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#phase-4-virtual-calibration-factory">Phase 4 — Virtual Calibration Factory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="carla-simulation.html">CARLA Simulation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#goal-and-current-status">Goal and current status</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#platform-architecture">Platform architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-1-basic-simulation">Phase 1 — Basic simulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#first-synchronized-dataset">First synchronized dataset</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#sensor-mounting-and-camera-model">Sensor mounting and camera model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="carla-simulation.html#next-experiment">Next experiment</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
@@ -119,6 +113,7 @@
 <p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#fast-lio2-source-study-17-december-2026">FAST-LIO2 source study · 17 December 2026</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../experiments.html#carla-installation-and-initial-testing-2026-12-12">CARLA installation and initial testing — 2026-12-12</a></li>
 </ul>
@@ -181,7 +176,7 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-
+             
   <section id="isaac-sim-nova-carter-research-roadmap">
 <h1>Isaac Sim / Nova Carter Research Roadmap<a class="headerlink" href="#isaac-sim-nova-carter-research-roadmap" title="Link to this heading"></a></h1>
 <section id="goal-and-current-status">
@@ -213,7 +208,7 @@
 </tr>
 </tbody>
 </table>
-<p>Continue the existing <a class="reference internal" href="openvins.html"><span class="std std-doc">OpenVINS</span></a> and <a class="reference internal" href="fastlivo2.html"><span class="std std-doc">FAST-LIVO2</span></a> reproduction work as independent baselines. Their previous integration results do not imply that either has been connected to Isaac Sim.</p>
+<p>The <a class="reference internal" href="carla-simulation.html#carla-openvins-run"><span class="std std-ref">OpenVINS</span></a> and <a class="reference internal" href="carla-simulation.html#carla-fastlio2-run"><span class="std std-ref">FAST-LIO2</span></a> runs used CARLA. Testing these estimators with Isaac Sim remains a separate task.</p>
 </section>
 <section id="intended-platform-and-data-flow">
 <h2>Intended platform and data flow<a class="headerlink" href="#intended-platform-and-data-flow" title="Link to this heading"></a></h2>
@@ -290,8 +285,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fastlivo2.html" class="btn btn-neutral float-left" title="FAST-LIVO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="carla-simulation.html" class="btn btn-neutral float-right" title="CARLA Simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="carla-simulation.html" class="btn btn-neutral float-left" title="CARLA Simulation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="great-pvt.html" class="btn btn-neutral float-right" title="GNSS positioning with GREAT PVT" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -303,7 +298,7 @@
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-
+   
 
 </footer>
         </div>
@@ -314,7 +309,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script>
+  </script> 
 
 </body>
 </html>

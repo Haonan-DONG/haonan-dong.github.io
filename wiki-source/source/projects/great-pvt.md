@@ -2,7 +2,7 @@
 
 ## Goal and current progress
 
-I am adding GNSS precise positioning to my multisensor fusion learning, alongside OpenVINS and FAST-LIVO2. I chose [GREAT-PVT](https://github.com/GREAT-WHU/GREAT-PVT), developed by the Wuhan University GREAT group, to study PPP observation models and estimation through a working example.
+I am adding GNSS precise positioning to my multisensor fusion learning, alongside visual and LiDAR odometry. I chose [GREAT-PVT](https://github.com/GREAT-WHU/GREAT-PVT), developed by the Wuhan University GREAT group, to study PPP observation models and estimation through a working example.
 
 On 9 December 2026, I completed the source build, extracted the supplied PPP sample and inspected its configuration. The first PPP processing run is still pending. No positioning accuracy or convergence result has been measured yet.
 

@@ -1,6 +1,6 @@
 # Research wiki
 
-Edit `source/projects/openvins.md` and `source/projects/fastlio.md` to maintain the project notes. Add new pages to `source/index.rst`.
+Edit `source/projects/carla-simulation.md` for CARLA, OpenVINS and FAST-LIO2 to maintain the project notes. Add new pages to `source/index.rst`.
 
 The site uses Sphinx, MyST Markdown and the Read the Docs theme. The configuration and starter content are maintained here; built pages are published in `../wiki/`.
 

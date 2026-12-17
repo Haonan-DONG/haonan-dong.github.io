@@ -12,3 +12,4 @@ html_theme_options = {
     'style_nav_header_background': '#0e7490',
 }
 exclude_patterns = []
+html_extra_path = ['_redirects']

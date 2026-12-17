@@ -14,7 +14,7 @@ The [daily research log](../logs/2026-12-06.md) records the environment, observe
 | Multi-sensor fusion | Camera-LiDAR-IMU calibration, VIO/LIO, observability and degeneracy, noise and synchronization errors | OpenVINS and FAST-LIO2 baselines under controlled sensor and scene conditions |
 | Robotics simulation and AI agents | Physics-based scenes, programmable editing, synthetic datasets and experiment design | Repeatable controlled experiments, failure-case discovery and eventual real-data validation |
 
-Continue the existing [OpenVINS](openvins.md) and [FAST-LIVO2](fastlivo2.md) reproduction work as independent baselines. Their previous integration results do not imply that either has been connected to Isaac Sim.
+The {ref}`OpenVINS <carla-openvins-run>` and {ref}`FAST-LIO2 <carla-fastlio2-run>` runs used CARLA. Testing these estimators with Isaac Sim remains a separate task.
 
 ## Intended platform and data flow
 
