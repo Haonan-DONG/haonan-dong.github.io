@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Isaac Sim / Nova Carter Research Roadmap" href="isaac-sim.html" />
-    <link rel="prev" title="1. Rank deficiency in surveying and OpenVINS" href="../theory/rank-deficiency.html" /> 
+    <link rel="prev" title="2. From Kalman filtering to FAST-LIO2" href="../theory/kalman-filtering.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -50,6 +50,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#rank-null-spaces-and-redundancy">Rank, null spaces and redundancy</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#geometry-of-a-four-point-survey-network">Geometry of a four-point survey network</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#observability-in-openvins">Observability in OpenVINS</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../theory/kalman-filtering.html">2. From Kalman filtering to FAST-LIO2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kalman-filtering.html#scalar-kalman-filter">2.1 Scalar Kalman filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kalman-filtering.html#multivariate-kalman-filter">2.2 Multivariate Kalman filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kalman-filtering.html#extended-kalman-filter-ekf">2.3 Extended Kalman filter (EKF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kalman-filtering.html#error-state-kalman-filter-eskf">2.4 Error-state Kalman filter (ESKF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/kalman-filtering.html#iterated-error-state-updates-in-fast-lio2">2.5 Iterated error-state updates in FAST-LIO2</a></li>
 </ul>
 </li>
 </ul>
@@ -193,6 +201,7 @@
 <h1>CARLA Simulation<a class="headerlink" href="#carla-simulation" title="Link to this heading"></a></h1>
 <p>Replace <code class="docutils literal notranslate"><span class="pre">/path/to/...</span></code> in the examples with the corresponding paths on your machine.</p>
 <p>See <a class="reference internal" href="../theory/rank-deficiency.html#math-openvins"><span class="std std-ref">Observability in OpenVINS</span></a> for the mathematical basis of the camera and IMU experiment.</p>
+<p>See <a class="reference internal" href="../theory/kalman-filtering.html"><span class="std std-doc">From Kalman filtering to FAST-LIO2</span></a> for the derivation of the LiDAR and IMU update.</p>
 <section id="goal-and-current-status">
 <h2>Goal and current status<a class="headerlink" href="#goal-and-current-status" title="Link to this heading"></a></h2>
 <p>Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.</p>
@@ -657,7 +666,7 @@ ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </sp
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../theory/rank-deficiency.html" class="btn btn-neutral float-left" title="1. Rank deficiency in surveying and OpenVINS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../theory/kalman-filtering.html" class="btn btn-neutral float-left" title="2. From Kalman filtering to FAST-LIO2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="isaac-sim.html" class="btn btn-neutral float-right" title="Isaac Sim / Nova Carter Research Roadmap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

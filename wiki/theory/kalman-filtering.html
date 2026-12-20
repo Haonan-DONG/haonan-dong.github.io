@@ -1,0 +1,490 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. From Kalman filtering to FAST-LIO2 &mdash; Haonan Dong | Multisensor Fusion  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CARLA Simulation" href="../projects/carla-simulation.html" />
+    <link rel="prev" title="1. Rank deficiency in surveying and OpenVINS" href="rank-deficiency.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0e7490" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Haonan Dong | Multisensor Fusion
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Theoretical Foundations</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mathematics.html">Mathematics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="rank-deficiency.html">1. Rank deficiency in surveying and OpenVINS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="rank-deficiency.html#rank-null-spaces-and-redundancy">Rank, null spaces and redundancy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rank-deficiency.html#geometry-of-a-four-point-survey-network">Geometry of a four-point survey network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rank-deficiency.html#observability-in-openvins">Observability in OpenVINS</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2. From Kalman filtering to FAST-LIO2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scalar-kalman-filter">2.1 Scalar Kalman filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multivariate-kalman-filter">2.2 Multivariate Kalman filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extended-kalman-filter-ekf">2.3 Extended Kalman filter (EKF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#error-state-kalman-filter-eskf">2.4 Error-state Kalman filter (ESKF)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#iterated-error-state-updates-in-fast-lio2">2.5 Iterated error-state updates in FAST-LIO2</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering Projects</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../projects/carla-simulation.html">CARLA Simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#fast-lio2-source-walkthrough-17-december-2026">FAST-LIO2 source walkthrough · 17 December 2026</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#todo-list">TODO list</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#platform-architecture">Platform architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-1-basic-simulation">Phase 1 — Basic simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#first-synchronized-dataset">First synchronized dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#sensor-mounting-and-camera-model">Sensor mounting and camera model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#openvins-on-run01-13-december-2026">OpenVINS on run01 · 13 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#calibration-files-and-coordinate-conventions">Calibration files and coordinate conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#diagnose-the-failed-initialization">Diagnose the failed initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#rebuild-and-replay">Rebuild and replay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#what-this-run-establishes">What this run establishes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#id1">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#route-3-around-the-plaza-16-december-2026">Route 3 around the plaza · 16 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#how-i-recorded-the-circuit">How I recorded the circuit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#capture-summary">Capture summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#further-sensor-checks">Further sensor checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#openvins-background-tii-and-tum-vi">OpenVINS background · TII and TUM-VI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#earlier-tum-vi-follow-up">Earlier TUM VI follow up</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reading">Reading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/isaac-sim.html">Isaac Sim / Nova Carter Research Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#three-research-lines">Three research lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#intended-platform-and-data-flow">Intended platform and data flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-1-simulation-infrastructure">Phase 1 — Simulation infrastructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-2-algorithm-benchmarking">Phase 2 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-3-ai-scene-editing-agent">Phase 3 — AI Scene Editing Agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-4-virtual-calibration-factory">Phase 4 — Virtual Calibration Factory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#goal-and-current-progress">Goal and current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#locate-the-matching-sample-configuration">Locate the matching sample configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#first-experiment-configuration">First experiment configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#prepare-linux-paths-and-separate-outputs">Prepare Linux paths and separate outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#resume-here">Resume here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#fast-lio2-source-study-17-december-2026">FAST-LIO2 source study · 17 December 2026</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#carla-installation-and-initial-testing-2026-12-12">CARLA installation and initial testing — 2026-12-12</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#research-decisions">Research decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#planned-implementation">Planned implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#engineering-lessons">Engineering lessons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-session-2026-12-07">Next session — 2026-12-07</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-milestone">Next milestone</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-12.html">Daily Research Log — 2026-12-12</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#environment-and-startup">Environment and startup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#client-connection-and-vehicle-test">Client connection and vehicle test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#rgb-camera-test-and-vulkan-failure">RGB camera test and Vulkan failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#research-direction">Research direction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#equations-and-implementation">Equations and implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#reproduction-instructions">Reproduction instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#limitations-and-next-experiment">Limitations and next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0e7490" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Haonan Dong | Multisensor Fusion</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mathematics.html">Mathematics</a></li>
+      <li class="breadcrumb-item active">2. From Kalman filtering to FAST-LIO2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/kalman-filtering.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="from-kalman-filtering-to-fast-lio2">
+<h1>2. From Kalman filtering to FAST-LIO2<a class="headerlink" href="#from-kalman-filtering-to-fast-lio2" title="Link to this heading"></a></h1>
+<p>How much should a LiDAR measurement change an IMU prediction? In surveying
+terms, the prediction supplies approximate coordinates and their covariance.
+The observation supplies a misclosure and a weight. We first solve this
+adjustment for one coordinate, then carry the same argument into a moving
+sensor frame.</p>
+<section id="scalar-kalman-filter">
+<h2>2.1 Scalar Kalman filter<a class="headerlink" href="#scalar-kalman-filter" title="Link to this heading"></a></h2>
+<p>Suppose a vehicle has predicted position <span class="math notranslate nohighlight">\(\hat x^-=10\)</span> m with error
+variance <span class="math notranslate nohighlight">\(P^-=4\)</span> square metres. A sensor reports <span class="math notranslate nohighlight">\(y=11\)</span> m with
+noise variance <span class="math notranslate nohighlight">\(R=1\)</span> square metre. Assume independent, unbiased errors.
+The superscripts minus and plus denote estimates before and after the update.</p>
+<p>Minimize the weighted sum of squared deviations. Differentiating with
+respect to the unknown position gives</p>
+<div class="math notranslate nohighlight">
+\[J(x)=\frac{(x-\hat x^-)^2}{P^-}+\frac{(y-x)^2}{R},
+\qquad
+\frac12 J'(x)=\frac{x-\hat x^-}{P^-}+\frac{x-y}{R}=0.\]</div>
+<p>Collect the terms in <span class="math notranslate nohighlight">\(x\)</span> and rearrange.</p>
+<div class="math notranslate nohighlight">
+\[\hat x^+=\frac{R\hat x^-+P^-y}{P^-+R}
+=\hat x^-+K(y-\hat x^-),\qquad K=\frac{P^-}{P^-+R}.\]</div>
+<p>The innovation is 1 m. The gain is 0.8, so the correction is 0.8 m
+and the updated position is 10.8 m. The two independent errors enter the
+updated estimate with weights <span class="math notranslate nohighlight">\(1-K\)</span> and <span class="math notranslate nohighlight">\(K\)</span>. Propagating their
+variances gives</p>
+<div class="math notranslate nohighlight">
+\[P^+=(1-K)^2P^-+K^2R
+   =\frac{P^-R}{P^-+R}=0.8\ \mathrm{m^2}.\]</div>
+<p>Now predict the next position. If the estimated displacement is 2 m and
+its independent error variance is <span class="math notranslate nohighlight">\(Q=0.5\ \mathrm{m^2}\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[\hat x_{k+1}^-=10.8+2=12.8\ \mathrm m,\qquad
+P_{k+1}^-=0.8+0.5=1.3\ \mathrm{m^2}.\]</div>
+</section>
+<section id="multivariate-kalman-filter">
+<h2>2.2 Multivariate Kalman filter<a class="headerlink" href="#multivariate-kalman-filter" title="Link to this heading"></a></h2>
+<p>For a linear system, let <span class="math notranslate nohighlight">\(w\)</span> denote process noise and <span class="math notranslate nohighlight">\(\nu\)</span>
+measurement noise. Assume zero means, covariances <span class="math notranslate nohighlight">\(Q,R\)</span> and no
+correlation with each other or the preceding estimation error.</p>
+<div class="math notranslate nohighlight">
+\[x_{k+1}=F_kx_k+B_ku_k+G_kw_k,\qquad y_k=H_kx_k+\nu_k.\]</div>
+<p>Subtract the prediction from the true state. The known input cancels,
+leaving <span class="math notranslate nohighlight">\(e_{k+1}^-=F_ke_k^++G_kw_k\)</span>. Taking the expected outer product
+eliminates the cross terms by independence.</p>
+<div class="math notranslate nohighlight">
+\[\hat x_{k+1}^-=F_k\hat x_k^++B_ku_k,\qquad
+P_{k+1}^-=F_kP_k^+F_k^\top+G_kQ_kG_k^\top.\]</div>
+<section id="the-adjustment-equations">
+<h3>The adjustment equations<a class="headerlink" href="#the-adjustment-equations" title="Link to this heading"></a></h3>
+<p>At the measurement epoch, set <span class="math notranslate nohighlight">\(z=y-H\hat x^-\)</span> and
+<span class="math notranslate nohighlight">\(\delta x=x-\hat x^-\)</span>. Then <span class="math notranslate nohighlight">\(z=H\delta x+\nu\)</span>.
+Define <span class="math notranslate nohighlight">\(\|a\|_W^2=a^\top Wa\)</span>. With Gaussian errors and positive
+definite covariances, the posterior mode minimizes</p>
+<div class="math notranslate nohighlight">
+\[J(\delta x)=\|\delta x\|_{(P^-)^{-1}}^2+
+\|z-H\delta x\|_{R^{-1}}^2.\]</div>
+<p>Setting the gradient to zero gives the normal equations.</p>
+<div class="math notranslate nohighlight">
+\[\underbrace{\left[(P^-)^{-1}+H^\top R^{-1}H\right]}_{\Lambda}
+\widehat{\delta x}=H^\top R^{-1}z.\]</div>
+<p>To recover the Kalman gain, set <span class="math notranslate nohighlight">\(S=HP^-H^\top+R\)</span>.
+Multiplication gives <span class="math notranslate nohighlight">\(\Lambda P^-H^\top=H^\top R^{-1}S\)</span>.
+Thus both forms give the same correction.</p>
+<div class="math notranslate nohighlight">
+\[K=\Lambda^{-1}H^\top R^{-1}=P^-H^\top S^{-1},
+\qquad \hat x^+=\hat x^-+Kz.\]</div>
+<p>The updated error is <span class="math notranslate nohighlight">\(e^+=(I-KH)e^- -K\nu\)</span>. Its covariance is</p>
+<div class="math notranslate nohighlight">
+\[P^+=(I-KH)P^-(I-KH)^\top+KRK^\top=\Lambda^{-1}.\]</div>
+</section>
+<section id="one-observation-two-corrections">
+<h3>One observation, two corrections<a class="headerlink" href="#one-observation-two-corrections" title="Link to this heading"></a></h3>
+<p>Suppose a point lies 0.30 m from a plane. Its linearized signed distance
+is <span class="math notranslate nohighlight">\(0.30+\delta p+2\delta\theta\)</span>, where the angular sensitivity is
+2 m per radian. Use metres and radians throughout.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}H=[1\quad 2],\quad z=-0.30,\quad
+P^-=\begin{bmatrix}0.04&amp;0\\0&amp;0.01\end{bmatrix},\quad R=0.01.\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}S=0.04+4(0.01)+0.01=0.09,\quad
+K=\frac{1}{0.09}\begin{bmatrix}0.04\\0.02\end{bmatrix},\quad
+Kz\simeq\begin{bmatrix}-0.1333\\-0.0667\end{bmatrix}.\end{split}\]</div>
+<p>The remaining signed distance is about 0.033 m. The observation has rank
+one. The prior lets us estimate two corrections while the measurement
+still constrains only one combination. This connects directly to
+<a class="reference internal" href="rank-deficiency.html"><span class="doc">1. Rank deficiency in surveying and OpenVINS</span></a>.</p>
+</section>
+</section>
+<section id="extended-kalman-filter-ekf">
+<h2>2.3 Extended Kalman filter (EKF)<a class="headerlink" href="#extended-kalman-filter-ekf" title="Link to this heading"></a></h2>
+<p>For nonlinear dynamics <span class="math notranslate nohighlight">\(x'=f(x,u,w)\)</span> and observation
+<span class="math notranslate nohighlight">\(y=h(x)+\nu\)</span>, propagate the estimate through the nonlinear model.
+Expand the true dynamics about the current estimate and zero noise.</p>
+<div class="math notranslate nohighlight">
+\[f(\hat x+e,u,w)\simeq f(\hat x,u,0)+
+\underbrace{\frac{\partial f}{\partial x}}_F e+
+\underbrace{\frac{\partial f}{\partial w}}_G w.\]</div>
+<p>Subtracting <span class="math notranslate nohighlight">\(\hat x'=f(\hat x,u,0)\)</span> gives the same linear error
+propagation as before. At the predicted state, the observation becomes</p>
+<div class="math notranslate nohighlight">
+\[z=y-h(\hat x^-)\simeq
+\underbrace{\left.\frac{\partial h}{\partial x}\right|_{\hat x^-}}_H e^-+\nu.\]</div>
+<p>The previous gain and covariance equations now apply locally. The estimate
+determines where the derivatives are evaluated. A large correction can make
+the original linear approximation inaccurate.</p>
+</section>
+<section id="error-state-kalman-filter-eskf">
+<h2>2.4 Error-state Kalman filter (ESKF)<a class="headerlink" href="#error-state-kalman-filter-eskf" title="Link to this heading"></a></h2>
+<p>The nominal state is the current estimate. The error state describes a
+small change around it. For position, use addition. For a rotation from
+the IMU frame to the world frame, use a right perturbation.</p>
+<div class="math notranslate nohighlight">
+\[p=\hat p+\delta p,\qquad
+R=\hat R\exp([\delta\theta]_\times),\qquad [a]_\times b=a\times b.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(R\)</span> denotes rotation. We use <span class="math notranslate nohighlight">\(V\)</span> for measurement noise
+covariance from here on. With accelerometer specific force <span class="math notranslate nohighlight">\(a_m\)</span>
+and gyroscope measurement <span class="math notranslate nohighlight">\(\omega_m\)</span>, define</p>
+<div class="math notranslate nohighlight">
+\[\hat a=a_m-\hat b_a,\qquad \hat\omega=\omega_m-\hat b_g,\qquad
+a^G=\hat R\hat a+\hat g.\]</div>
+<p>Over a short interval with approximately constant world acceleration,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\hat R'&amp;=\hat R\exp([\hat\omega\Delta t]_\times),\\
+\hat v'&amp;=\hat v+a^G\Delta t,\\
+\hat p'&amp;=\hat p+\hat v\Delta t+\tfrac12 a^G\Delta t^2.
+\end{aligned}\end{split}\]</div>
+<section id="how-attitude-errors-affect-position">
+<h3>How attitude errors affect position<a class="headerlink" href="#how-attitude-errors-affect-position" title="Link to this heading"></a></h3>
+<p>Expand the acceleration and drop products of small errors. The identity
+<span class="math notranslate nohighlight">\([\delta\theta]_\times\hat a=-[\hat a]_\times\delta\theta\)</span>
+gives the attitude sensitivity.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\delta\dot v
+&amp;\simeq\hat R(I+[\delta\theta]_\times)(\hat a-\delta b_a-n_a)
+   -\hat R\hat a+\delta g^G\\
+&amp;\simeq-\hat R[\hat a]_\times\delta\theta
+   -\hat R\delta b_a+\delta g^G-\hat R n_a .
+\end{aligned}\end{split}\]</div>
+<p>Differentiating the right perturbation and using
+<span class="math notranslate nohighlight">\(\dot R=R[\omega_m-b_g-n_g]_\times\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\delta\dot\theta=-[\hat\omega]_\times\delta\theta-\delta b_g-n_g,
+\qquad \delta\dot p=\delta v.\]</div>
+<p>A gyro bias can therefore tilt the estimated frame, distort the projected
+acceleration and eventually move the estimated position.</p>
+</section>
+<section id="injection-and-reset">
+<h3>Injection and reset<a class="headerlink" href="#injection-and-reset" title="Link to this heading"></a></h3>
+<p>After estimating a correction, apply it to the nominal state.</p>
+<div class="math notranslate nohighlight">
+\[\hat p^+=\hat p^-+\widehat{\delta p},\qquad
+\hat R^+=\hat R^-\exp([\widehat{\delta\theta}]_\times).\]</div>
+<p>The new local error has zero estimated mean. Its uncertainty remains.
+If the tangent coordinates change, transform the posterior covariance with
+the reset Jacobian <span class="math notranslate nohighlight">\(J_r\)</span> as <span class="math notranslate nohighlight">\(P^+=J_rP_{\rm local}J_r^\top\)</span>.</p>
+</section>
+</section>
+<section id="iterated-error-state-updates-in-fast-lio2">
+<h2>2.5 Iterated error-state updates in FAST-LIO2<a class="headerlink" href="#iterated-error-state-updates-in-fast-lio2" title="Link to this heading"></a></h2>
+<section id="the-23-local-coordinates">
+<h3>The 23 local coordinates<a class="headerlink" href="#the-23-local-coordinates" title="Link to this heading"></a></h3>
+<p>Use the implementation order. Let <span class="math notranslate nohighlight">\(C,t\)</span> map LiDAR coordinates into
+the IMU frame. The local state has seven three-dimensional blocks and two
+gravity coordinates.</p>
+<div class="math notranslate nohighlight">
+\[\delta x=(\delta p,\delta\theta,\delta\theta_C,\delta t,
+\delta v,\delta b_g,\delta b_a,\delta\gamma).\]</div>
+<p>Differentiating <span class="math notranslate nohighlight">\(g^\top g=g_0^2\)</span> yields <span class="math notranslate nohighlight">\(g^\top\delta g^G=0\)</span>.
+The gravity perturbation lies in a tangent plane. Write
+<span class="math notranslate nohighlight">\(\delta g^G=B_g\delta\gamma\)</span> with a local Jacobian of size
+<span class="math notranslate nohighlight">\(3\times2\)</span>. This constraint determines the state dimension.
+Observability depends on the motion and measurements.</p>
+<p>For a first-order teaching model, set <span class="math notranslate nohighlight">\(F=I_{23}+F_c\Delta t\)</span>.
+The nonzero blocks of the continuous error dynamics follow from Section 2.4.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(F_c)_{p,v}&amp;=I,&amp;(F_c)_{\theta,\theta}&amp;=-[\hat\omega]_\times,
+&amp;(F_c)_{\theta,b_g}&amp;=-I,\\
+(F_c)_{v,\theta}&amp;=-\hat R[\hat a]_\times,
+&amp;(F_c)_{v,b_a}&amp;=-\hat R,&amp;(F_c)_{v,\gamma}&amp;=B_g .
+\end{aligned}\end{split}\]</div>
+<p>For noise ordered as <span class="math notranslate nohighlight">\((n_g,n_a,n_{bg},n_{ba})\)</span>, the continuous
+noise map <span class="math notranslate nohighlight">\(G_c\)</span> sends the four blocks to attitude, velocity, gyro
+bias and accelerometer bias with coefficients <span class="math notranslate nohighlight">\(-I,-\hat R,I,I\)</span>.
+With continuous white noise spectral density <span class="math notranslate nohighlight">\(Q_c\)</span>, the first-order
+covariance prediction is</p>
+<div class="math notranslate nohighlight">
+\[P'\simeq FPF^\top+G_cQ_cG_c^\top\Delta t.\]</div>
+<p>Here the nominal position retains a second-order time term while the
+covariance uses a first-order approximation. Section 2.2 uses discrete
+noise. For interval-average noise, <span class="math notranslate nohighlight">\(G=G_c\Delta t\)</span> and
+<span class="math notranslate nohighlight">\(Q=Q_c/\Delta t\)</span> give the same leading term.</p>
+</section>
+<section id="from-a-point-to-a-row-of-the-design-matrix">
+<h3>From a point to a row of the design matrix<a class="headerlink" href="#from-a-point-to-a-row-of-the-design-matrix" title="Link to this heading"></a></h3>
+<p>Let <span class="math notranslate nohighlight">\(s_i\)</span> be a point after motion compensation to the scan end.
+Hold the matched plane normal <span class="math notranslate nohighlight">\(n_i\)</span> and a point <span class="math notranslate nohighlight">\(q_i\)</span> on it
+fixed during one linearization. Define <span class="math notranslate nohighlight">\(u_i=Cs_i+t\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[r_i=n_i^\top(Ru_i+p-q_i).\]</div>
+<p>Using right perturbations for both rotations gives</p>
+<div class="math notranslate nohighlight">
+\[\delta r_i=n_i^\top\left(
+\delta p-R[u_i]_\times\delta\theta
+-RC[s_i]_\times\delta\theta_C+R\delta t\right).\]</div>
+<p>These four coefficients form the first twelve columns of <span class="math notranslate nohighlight">\(H_i\)</span>.
+The last eleven entries are zero when the compensated point is held fixed.
+Velocity and biases can still receive corrections through cross-covariances
+in <span class="math notranslate nohighlight">\(P^-H^\top\)</span>. Fixed extrinsics remove the corresponding corrections.</p>
+</section>
+<section id="why-the-prior-stays-fixed-across-iterations">
+<h3>Why the prior stays fixed across iterations<a class="headerlink" href="#why-the-prior-stays-fixed-across-iterations" title="Link to this heading"></a></h3>
+<p>Start at <span class="math notranslate nohighlight">\(x_0=\hat x^-\)</span>. At iteration <span class="math notranslate nohighlight">\(j\)</span>, the candidate
+state is <span class="math notranslate nohighlight">\(x_j\boxplus d\)</span>. Its displacement from the original IMU
+prediction is approximately</p>
+<div class="math notranslate nohighlight">
+\[(x_j\boxplus d)\boxminus\hat x^-\simeq e_j+J_jd,\qquad
+e_j=x_j\boxminus\hat x^-.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(J_j\)</span> maps the current local increment into the prior error
+coordinates. Stack the point residuals into <span class="math notranslate nohighlight">\(r_j\)</span> and their rows
+into <span class="math notranslate nohighlight">\(H_j\)</span>. Minimize</p>
+<div class="math notranslate nohighlight">
+\[\|e_j+J_jd\|_{(P^-)^{-1}}^2+\|r_j+H_jd\|_{V^{-1}}^2.\]</div>
+<p>Differentiation yields a 23-dimensional linear system.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\Lambda_j&amp;=J_j^\top(P^-)^{-1}J_j+H_j^\top V^{-1}H_j,\\
+\Lambda_j d_j&amp;=-J_j^\top(P^-)^{-1}e_j-H_j^\top V^{-1}r_j,\\
+x_{j+1}&amp;=x_j\boxplus d_j .
+\end{aligned}\end{split}\]</div>
+<p>At the first iteration, <span class="math notranslate nohighlight">\(e_0=0\)</span> and <span class="math notranslate nohighlight">\(J_0=I\)</span>. Setting
+<span class="math notranslate nohighlight">\(z=-r_0\)</span> recovers Section 2.2. Later iterations retain the prior
+displacement term. Reusing the posterior as a new prior on each iteration
+would count the same scan repeatedly.</p>
+<p>At convergence, the inverse final normal matrix approximates the posterior
+covariance in the linearization coordinates. Express it in the updated
+tangent frame as in Section 2.4. The next IMU interval starts from this
+updated estimate and covariance.</p>
+<p>For the <a class="reference internal" href="../projects/carla-simulation.html#fastlio-study"><span class="std std-ref">CARLA FAST-LIO2 experiment</span></a>, a useful check
+is to log the correction norm at each iteration and confirm that the
+prediction covariance stays fixed for that scan.</p>
+</section>
+<section id="references">
+<h3>References<a class="headerlink" href="#references" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2107.06829">FAST-LIO2, Section IV and Algorithm 1</a></p></li>
+<li><p><a class="reference external" href="https://github.com/hku-mars/FAST_LIO/blob/main/include/use-ikfom.hpp">FAST-LIO state definition and dynamics</a></p></li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rank-deficiency.html" class="btn btn-neutral float-left" title="1. Rank deficiency in surveying and OpenVINS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../projects/carla-simulation.html" class="btn btn-neutral float-right" title="CARLA Simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
