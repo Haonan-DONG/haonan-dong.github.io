@@ -2,6 +2,8 @@
 
 Replace `/path/to/...` in the examples with the corresponding paths on your machine.
 
+See {ref}`Observability in OpenVINS <math-openvins>` for the mathematical basis of the camera and IMU experiment.
+
 ## Goal and current status
 
 Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.

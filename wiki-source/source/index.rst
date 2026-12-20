@@ -1,7 +1,7 @@
 Multisensor Fusion Research Wiki
 ========================================
 
-Learning notes, implementation details and reproducible experiments.
+The theory notes connect mathematical models to tests in the engineering projects.
 
 The current focus is LiDAR-inertial mapping in CARLA. Start with the
 :ref:`FAST-LIO2 source walkthrough <fastlio-study>` and the
@@ -10,7 +10,14 @@ includes the :ref:`OpenVINS camera and IMU experiment <carla-openvins-run>`.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Projects
+   :caption: Theoretical Foundations
+
+   theory/mathematics
+
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Engineering Projects
 
    projects/carla-simulation
    projects/isaac-sim

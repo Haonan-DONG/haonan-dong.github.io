@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Rank deficiency in surveying and OpenVINS &mdash; Haonan Dong | Multisensor Fusion  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=0d7aab8d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="CARLA Simulation" href="../projects/carla-simulation.html" />
+    <link rel="prev" title="Mathematics" href="mathematics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #0e7490" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Haonan Dong | Multisensor Fusion
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Theoretical Foundations</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="mathematics.html">Mathematics</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1. Rank deficiency in surveying and OpenVINS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#rank-null-spaces-and-redundancy">Rank, null spaces and redundancy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#geometry-of-a-four-point-survey-network">Geometry of a four-point survey network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#observability-in-openvins">Observability in OpenVINS</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering Projects</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../projects/carla-simulation.html">CARLA Simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#fast-lio2-source-walkthrough-17-december-2026">FAST-LIO2 source walkthrough · 17 December 2026</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#todo-list">TODO list</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#platform-architecture">Platform architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-1-basic-simulation">Phase 1 — Basic simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#first-synchronized-dataset">First synchronized dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#sensor-mounting-and-camera-model">Sensor mounting and camera model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#lidar-timing-limitations">LiDAR timing limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-2-dataset-and-gnss-simulation">Phase 2 — Dataset and GNSS simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#phase-3-algorithm-benchmarking">Phase 3 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#openvins-on-run01-13-december-2026">OpenVINS on run01 · 13 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#recording-and-observed-result">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#calibration-files-and-coordinate-conventions">Calibration files and coordinate conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#diagnose-the-failed-initialization">Diagnose the failed initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#rebuild-and-replay">Rebuild and replay</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#what-this-run-establishes">What this run establishes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#carla-fast-lio2-on-15-december-2026">CARLA + FAST-LIO2 on 15 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#id1">Recording and observed result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#configuration-and-sensor-geometry">Configuration and sensor geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reproduce-the-run">Reproduce the run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#route-3-around-the-plaza-16-december-2026">Route 3 around the plaza · 16 December 2026</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#how-i-recorded-the-circuit">How I recorded the circuit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#capture-summary">Capture summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#further-sensor-checks">Further sensor checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/carla-simulation.html#openvins-background-tii-and-tum-vi">OpenVINS background · TII and TUM-VI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#from-setup-to-dataset-playback">From setup to dataset playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reproduce-the-conversion">Reproduce the conversion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#fix-the-humble-metadata-parsing-error">Fix the Humble metadata parsing error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#what-i-learned">What I learned</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#earlier-tum-vi-follow-up">Earlier TUM VI follow up</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#reading">Reading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../projects/carla-simulation.html#equation-and-code-study">Equation and code study</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/isaac-sim.html">Isaac Sim / Nova Carter Research Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#goal-and-current-status">Goal and current status</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#three-research-lines">Three research lines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#intended-platform-and-data-flow">Intended platform and data flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-1-simulation-infrastructure">Phase 1 — Simulation infrastructure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-2-algorithm-benchmarking">Phase 2 — Algorithm benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-3-ai-scene-editing-agent">Phase 3 — AI Scene Editing Agent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#phase-4-virtual-calibration-factory">Phase 4 — Virtual Calibration Factory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/isaac-sim.html#reproducibility-and-next-actions">Reproducibility and next actions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../projects/great-pvt.html">GNSS positioning with GREAT PVT</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#goal-and-current-progress">Goal and current progress</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#build-from-source">Build from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#locate-the-matching-sample-configuration">Locate the matching sample configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#first-experiment-configuration">First experiment configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#prepare-linux-paths-and-separate-outputs">Prepare Linux paths and separate outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#resume-here">Resume here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../projects/great-pvt.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Research Records</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../experiments.html">Experiment Log</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#fast-lio2-source-study-17-december-2026">FAST-LIO2 source study · 17 December 2026</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#isaac-sim-deployment-and-initial-checks-2026-12-06">Isaac Sim deployment and initial checks — 2026-12-06</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../experiments.html#carla-installation-and-initial-testing-2026-12-12">CARLA installation and initial testing — 2026-12-12</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-06.html">Daily Research Log — 2026-12-06</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#completed-environment-checks-reported-in-the-discussion">Completed environment checks reported in the discussion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#deployment-and-measured-observations">Deployment and measured observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#visible-sensor-structure">Visible sensor structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#open-issues-and-hypotheses">Open issues and hypotheses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#research-decisions">Research decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#planned-implementation">Planned implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#engineering-lessons">Engineering lessons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#immediate-priorities">Immediate priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-session-2026-12-07">Next session — 2026-12-07</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-06.html#next-milestone">Next milestone</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../logs/2026-12-12.html">Daily Research Log — 2026-12-12</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#summary-and-evidence-boundary">Summary and evidence boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#environment-and-startup">Environment and startup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#client-connection-and-vehicle-test">Client connection and vehicle test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#rgb-camera-test-and-vulkan-failure">RGB camera test and Vulkan failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#next-experiment">Next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logs/2026-12-12.html#research-direction">Research direction</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../project-template.html">New Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#question">Question</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#method-and-assumptions">Method and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#equations-and-implementation">Equations and implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#reproduction-instructions">Reproduction instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#limitations-and-next-experiment">Limitations and next experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../project-template.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #0e7490" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Haonan Dong | Multisensor Fusion</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mathematics.html">Mathematics</a></li>
+      <li class="breadcrumb-item active">1. Rank deficiency in surveying and OpenVINS</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/theory/rank-deficiency.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rank-deficiency-in-surveying-and-openvins">
+<h1>1. Rank deficiency in surveying and OpenVINS<a class="headerlink" href="#rank-deficiency-in-surveying-and-openvins" title="Link to this heading"></a></h1>
+<p>Which changes leave all measurements unchanged? A survey network can lack
+a constraint on its shape. A visual-inertial filter can make a direction
+appear constrained even when no sensor measures it. Both problems become
+visible when we examine the null space.</p>
+<section id="rank-null-spaces-and-redundancy">
+<h2>Rank, null spaces and redundancy<a class="headerlink" href="#rank-null-spaces-and-redundancy" title="Link to this heading"></a></h2>
+<section id="what-can-the-observations-determine">
+<h3>What can the observations determine?<a class="headerlink" href="#what-can-the-observations-determine" title="Link to this heading"></a></h3>
+<p>For a linearized observation model <span class="math notranslate nohighlight">\(\delta l=A\delta x+\epsilon\)</span>, let
+<span class="math notranslate nohighlight">\(A\in\mathbb R^{m\times u}\)</span> have rank <span class="math notranslate nohighlight">\(k\)</span>.
+The right null space contains parameter changes that produce no first-order
+observation change. The left null space gives independent consistency checks.</p>
+<div class="math notranslate nohighlight">
+\[d=\dim\ker A=u-k,\qquad r=\dim\ker A^\top=m-k.\]</div>
+</section>
+<section id="the-two-null-spaces">
+<h3>The two null spaces<a class="headerlink" href="#the-two-null-spaces" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Right null space.</strong> If <span class="math notranslate nohighlight">\(Av=0\)</span>, changing the parameters along
+<span class="math notranslate nohighlight">\(v\)</span> leaves the predicted observations unchanged to first order.</p></li>
+<li><p><strong>Left null space.</strong> If <span class="math notranslate nohighlight">\(w^\top A=0\)</span>, then
+<span class="math notranslate nohighlight">\(w^\top\delta l=w^\top\epsilon\)</span>. This combination tests the
+consistency of the observations independently of the parameter correction.</p></li>
+</ul>
+<p>For example, the three directed height differences around a closed triangle
+should sum to zero. This gives one check. Adding the same height to all three
+stations leaves every difference unchanged. This gives one unobservable
+direction. The two counts happen to agree here, but in general they differ.</p>
+</section>
+</section>
+<section id="geometry-of-a-four-point-survey-network">
+<h2>Geometry of a four-point survey network<a class="headerlink" href="#geometry-of-a-four-point-survey-network" title="Link to this heading"></a></h2>
+<p>Why can twelve distance measurements leave a four-point network underconstrained?</p>
+<section id="perimeter-measurements">
+<h3>Perimeter measurements<a class="headerlink" href="#perimeter-measurements" title="Link to this heading"></a></h3>
+<p>Place A, B, C and D at (0,0), (1,0), (1,1) and (0,1). Treat all eight coordinates
+as unknowns. Measure each perimeter edge three times. For distance <span class="math notranslate nohighlight">\(d_{ij}\)</span>,
+the linearized observation is the relative displacement projected onto the edge.</p>
+<div class="math notranslate nohighlight">
+\[\delta d_{ij}=\frac{(p_j-p_i)^\top}{\|p_j-p_i\|}
+(\delta p_j-\delta p_i).\]</div>
+<p>In coordinate order <span class="math notranslate nohighlight">\((x_A,y_A,x_B,y_B,x_C,y_C,x_D,y_D)\)</span>, one round gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}B=\begin{bmatrix}
+-1&amp;0&amp;1&amp;0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;-1&amp;0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;1&amp;0&amp;-1&amp;0\\
+0&amp;-1&amp;0&amp;0&amp;0&amp;0&amp;0&amp;1
+\end{bmatrix},\qquad A=\begin{bmatrix}B\\B\\B\end{bmatrix}.\end{split}\]</div>
+<p>Each row of B has a distinct pivot. Repeating the rows leaves the rank at four.
+Three null directions correspond to two translations and one rotation.
+The fourth lets the top edge slide sideways to first order.</p>
+<div class="math notranslate nohighlight">
+\[v=(0,0,0,0,1,0,1,0)^\top,\qquad Av=0.\]</div>
+</section>
+<section id="adding-a-diagonal">
+<h3>Adding a diagonal<a class="headerlink" href="#adding-a-diagonal" title="Link to this heading"></a></h3>
+<p>The diagonal AC responds to this motion.</p>
+<div class="math notranslate nohighlight">
+\[a_{AC}=\frac{1}{\sqrt{2}}(-1,-1,0,0,1,1,0,0),\qquad
+a_{AC}v=\frac{1}{\sqrt{2}}.\]</div>
+<p>The new row raises the rank to five. Redundancy stays at eight because
+the new measurement resolves the deformation. A fourth perimeter survey
+would increase redundancy while leaving the deformation undetectable.</p>
+</section>
+</section>
+<section id="observability-in-openvins">
+<span id="math-openvins"></span><h2>Observability in OpenVINS<a class="headerlink" href="#observability-in-openvins" title="Link to this heading"></a></h2>
+<p>The survey example had one extra null direction. In visual-inertial estimation,
+linearization can instead hide a genuine null direction. How do we check this over time?</p>
+<section id="the-observability-matrix">
+<h3>The observability matrix<a class="headerlink" href="#the-observability-matrix" title="Link to this heading"></a></h3>
+<p>For a dynamic model, propagate each measurement Jacobian back to the same
+initial error state using the state transition matrix.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathcal O=\begin{bmatrix}H_0\\H_1\Phi_{1,0}\\H_2\Phi_{2,0}\\\vdots\end{bmatrix}.\end{split}\]</div>
+</section>
+<section id="first-estimate-jacobians">
+<h3>First-estimate Jacobians<a class="headerlink" href="#first-estimate-jacobians" title="Link to this heading"></a></h3>
+<p>With a gravity-aligned world frame, sufficiently rich motion and no absolute
+references, global translation and yaw leave visual-inertial measurements
+unchanged. Inconsistent linearization can make yaw appear observable.
+OpenVINS uses first-estimate Jacobians to preserve these four directions.</p>
+<p><strong>Engineering check.</strong> In the <a class="reference internal" href="../projects/carla-simulation.html#carla-openvins-run"><span class="std std-ref">CARLA experiment</span></a>,
+compare repeated runs with and without FEJ. Inspect yaw uncertainty alongside
+trajectory error. A smaller covariance alone cannot demonstrate better accuracy.</p>
+<p>See the <a class="reference external" href="https://docs.openvins.com/fej.html">OpenVINS FEJ derivation</a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mathematics.html" class="btn btn-neutral float-left" title="Mathematics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../projects/carla-simulation.html" class="btn btn-neutral float-right" title="CARLA Simulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

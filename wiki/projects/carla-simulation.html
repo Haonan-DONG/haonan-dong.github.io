@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Isaac Sim / Nova Carter Research Roadmap" href="isaac-sim.html" />
-    <link rel="prev" title="Multisensor Fusion Research Wiki" href="../index.html" /> 
+    <link rel="prev" title="1. Rank deficiency in surveying and OpenVINS" href="../theory/rank-deficiency.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -43,7 +43,19 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Theoretical Foundations</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/mathematics.html">Mathematics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../theory/rank-deficiency.html">1. Rank deficiency in surveying and OpenVINS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#rank-null-spaces-and-redundancy">Rank, null spaces and redundancy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#geometry-of-a-four-point-survey-network">Geometry of a four-point survey network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../theory/rank-deficiency.html#observability-in-openvins">Observability in OpenVINS</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering Projects</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">CARLA Simulation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#goal-and-current-status">Goal and current status</a></li>
@@ -180,6 +192,7 @@
   <section id="carla-simulation">
 <h1>CARLA Simulation<a class="headerlink" href="#carla-simulation" title="Link to this heading"></a></h1>
 <p>Replace <code class="docutils literal notranslate"><span class="pre">/path/to/...</span></code> in the examples with the corresponding paths on your machine.</p>
+<p>See <a class="reference internal" href="../theory/rank-deficiency.html#math-openvins"><span class="std std-ref">Observability in OpenVINS</span></a> for the mathematical basis of the camera and IMU experiment.</p>
 <section id="goal-and-current-status">
 <h2>Goal and current status<a class="headerlink" href="#goal-and-current-status" title="Link to this heading"></a></h2>
 <p>Build an outdoor multi-sensor simulation and benchmarking platform for autonomous vehicles and mobile mapping systems. UAV surveying is a potential extension using controlled aerial sensor trajectories; realistic flight dynamics are not yet established. CARLA complements Isaac Sim rather than replacing it.</p>
@@ -644,7 +657,7 @@ ros2<span class="w"> </span>bag<span class="w"> </span>play<span class="w"> </sp
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Multisensor Fusion Research Wiki" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../theory/rank-deficiency.html" class="btn btn-neutral float-left" title="1. Rank deficiency in surveying and OpenVINS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="isaac-sim.html" class="btn btn-neutral float-right" title="Isaac Sim / Nova Carter Research Roadmap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
